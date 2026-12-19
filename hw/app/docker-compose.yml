@@ -1,0 +1,74 @@
+x-mock-env: &mock-env
+  AI_API_KEY: mock-dev-key
+  MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: supporttriage
+      POSTGRES_DB: supporttriage
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mock-dev-db}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      <<: *mock-env
+      PORT: "8001"
+    expose: ["8001"]
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      <<: *mock-env
+      PORT: "8002"
+    expose: ["8002"]
+
+  nginx:
+    image: nginx:1.27
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    environment:
+      AI_API_KEY: mock-dev-key
+      STUDENT_TAG: ${STUDENT_TAG:-hw-29b-axq9g1}
+      NGINX_ENVSUBST_FILTER: '^(AI_API_KEY|STUDENT_TAG)$'
+    volumes:
+      - ./nginx:/etc/nginx/templates:ro
+      - ./logs:/var/log/hw
+    expose: ["8080"]
+
+  web:
+    build: ./web
+    ports:
+      - "3430:3430"
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    environment:
+      <<: *mock-env
+      AI_API_KEY: ${AI_API_KEY:-mock-dev-key}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+      PORT: "3430"
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: ${DATABASE_URL:-postgresql://supporttriage:${POSTGRES_PASSWORD:-mock-dev-db}@db:5432/supporttriage}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_MODEL: ${AI_MODEL:-trained}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-29b-axq9g1}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+
+volumes:
+  pgdata:

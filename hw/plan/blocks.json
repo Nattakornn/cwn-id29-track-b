@@ -1,0 +1,191 @@
+{
+ "name": "supporttriage",
+ "goal": "สร้างระบบ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · ป้ายเครื่อง STUDENT_TAG=hw-29b-axq9g1 · nonce axq9g1jdl41z · SEED 4244117970) ครบตามเอกสารใน /workspace/supporttriage/ref/docs/ (DESIGN.md เป็นหลัก) : เว็บ Next.js + PostgreSQL Outbox + Dispatcher แบบสตรีม (SSE) พอร์ต 3430 พร้อมโหมดจำลอง nginx + mock-ai-0/1 (OpenAI-compatible stream + logprobs) ที่เปิดได้ด้วย cp .env.example .env && docker compose up -d --build · และชุดสคริปต์ AI ที่รันบนเครื่องเช่า 2 GPU: QLoRA Qwen/Qwen3-4B-Instruct-2507 (ช่วง train ไม่เกิน 60 นาที), vLLM (baseline = ไม่ใส่ adapter · trained = ใส่ adapter) พอร์ต 8001/8002 หลัง NGINX least_conn แบบ c1/c2/c3, วัด validation + ชุดวัดผลลับ, loadgen แบบสตรีม (ttft · speed_tps), failover, summarize และ Live Training Dashboard · กติกาและรูปแบบไฟล์ผลยึด /workspace/supporttriage/ref/README-final.md และ /workspace/supporttriage/ref/problem.md · โค้ดตัวอย่างจากแล็บอยู่ที่ /workspace/supporttriage/ref/labs/ (อ่านเป็นแนวทาง ห้ามคัดลอกค่าที่ไม่ตรงโจทย์) · ห้ามใส่ API key หรือรหัสผ่านจริงในไฟล์ใด",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครงโปรเจกต์ docker-compose · .env.example · Next.js scaffold",
+   "size": "S",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "timeout": 1200,
+   "output": "docker-compose.yml",
+   "done": "docker-compose.yml มี service web (พอร์ต 3430) · db · nginx · mock-ai-0 (8001) · mock-ai-1 (8002) · มี .env.example ตาม DESIGN.md ส่วนที่ 1 · มี web/package.json web/Dockerfile web/tsconfig.json web/next.config.mjs และ logs/.gitkeep",
+   "detail": "อ่าน DESIGN.md หัวข้อ 1, 7 (ส่วนที่ 1) และ 8 · .env.example: AI_MODE=mock ENABLE_TEST_API=1 TEST_KEY=hw-test-key BUG_MODE=0 MOCK_DELAY_MS=200 STUDENT_TAG=hw-29b-axq9g1 AI_BASE_URL=http://nginx:8080 AI_API_KEY=mock-dev-key (ค่าจำลองที่ไม่ใช่ความลับ) AI_MODEL=trained DATABASE_URL VAST_INSTANCE_ID ว่าง · web ใช้ Next.js 15 App Router + TypeScript · web/Dockerfile build แบบ production และ CMD เรียก web/scripts/start.sh (สร้างไฟล์ที่รัน migrate แล้ว next start และ dispatcher ไว้ก่อน) · db = postgres:16 มี healthcheck · web depends_on db (healthy) · nginx ใช้ nginx:1.27 + /etc/nginx/templates (envsubst) mount ./nginx และ ./logs:/var/log/hw · mock-ai-0/1 build จาก ./mock-ai ตั้ง PORT 8001 และ 8002 · ทั้งระบบต้องขึ้นภายใน 600 วินาทีโดยไม่แก้ไฟล์"
+  },
+  {
+   "id": "B02",
+   "title": "โลโก้ SupportTriage",
+   "size": "S",
+   "depends_on": [],
+   "skill": "image",
+   "difficulty": 1,
+   "timeout": 1200,
+   "output": "web/public/logo.png",
+   "done": "web/public/logo.png 512x512 PNG โลโก้ SupportTriage (ฟองข้อความ + ป้ายหมวด) พื้นโปร่งใสหรือขาว อ่านชื่อได้",
+   "detail": "สีหลักน้ำเงินเข้ม + ส้ม · เรียบ แบน ไม่มีโลโก้ของบริษัทจริง"
+  },
+  {
+   "id": "B03",
+   "title": "DB schema + migrate + seed",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "timeout": 1500,
+   "output": "web/db/schema.sql",
+   "done": "web/db/schema.sql ตาม ER ใน DESIGN.md หัวข้อ 2 (users · units · batches · items พร้อม reply_draft ttft_ms seq attempts upstream request_id original_status · item_attempts · overrides · upstream_stats · dispatcher_state) · web/db/migrate.ts รันซ้ำได้ · web/db/seed.ts สร้าง 4 บัญชีตาม DESIGN.md ส่วนที่ 2 รหัส Hw-test-pass (bcrypt) และหน่วยงาน U1 U2 · web/lib/db.ts (pg Pool)",
+   "detail": "อ่าน DESIGN.md หัวข้อ 2, 4, 6, 7 · index สำหรับ claim (status, urgent, seq) · ตาราง dispatcher_state 1 แถว (paused, consecutive_urgent, next_seq)"
+  },
+  {
+   "id": "B04",
+   "title": "กติกา R1–R4 · G1–G12 · parse conf_pct · BUG_MODE · สิทธิ์ · รายงาน + unit tests",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "worker": "cyolo",
+   "max_rounds": 2,
+   "difficulty": 3,
+   "timeout": 1800,
+   "output": "web/lib/rules.ts",
+   "done": "web/lib/rules.ts มี evaluate() ตาม DESIGN.md หัวข้อ 4 (ลำดับ G7) · web/lib/parse.ts แปลงสตรีม/คำตอบเป็น {category,intent,reply} และ conf_pct = floor(exp(ผลรวม logprob ของ token ที่ทับช่วงค่า category)*100) ตาม 5.4 · ตรวจ G1 G2 G3 G6 G8 (code point หลัง trim >= 10) · rate10 ของ G9/G10 · ฝัง 3 บั๊กของ BUGS-SECRET.md ด้วย BUG_MODE เท่านั้น · web/lib/access.ts auth.ts report.ts · web/tests/rules.test.ts + parse.test.ts ทดสอบค่าขอบทุกจุดใน TEST-DATA.md และ TC-R1..R4 TC-PRI ของ problem.md ทั้ง BUG_MODE=0 และ 1 ผ่านด้วย vitest",
+   "detail": "อ่าน REQUIREMENTS.md หัวข้อ 2 · DESIGN.md หัวข้อ 4, 5.4, 6, 7 · TEST-DATA.md · BUGS-SECRET.md · ค่าคงที่ MONEY_ALERT_CONF MIN_REPLY_LEN MAX_URGENT ตาม BUGS-SECRET.md · ความยาว L นับ code point หลัง trim · report.ts คิดตามวัน Asia/Bangkok และ CSV ตาม REQUIREMENTS · access.ts 3 บทบาทตาม G12 · ห้ามมีคำใบ้เรื่องบั๊กในข้อความ error หรือ log"
+  },
+  {
+   "id": "B05",
+   "title": "mock-ai (SSE + logprobs) + nginx template",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "timeout": 1500,
+   "output": "mock-ai/server.js",
+   "done": "mock-ai/server.js + Dockerfile ตาม DESIGN.md ส่วนที่ 3 ครบ (poison · fail2+X-Attempt · ส่วนนำ [[CAT:conf:len]] · ค่าเริ่มต้น ORDER:90:120 · intent แรกของหมวด · token ของ CAT มี logprob ln((conf+0.5)/100) · chunk x ละ 10 ตัวทุก 100 ms · usage · [DONE] · ตรวจ Authorization · GET /health) · nginx/nginx.conf.template least_conn · proxy_buffering off · proxy_next_upstream error timeout non_idempotent ตาม DESIGN 5.6 (500 ไม่ส่งต่อ ให้ G5 จัดการ) · max_fails=1 fail_timeout=30s · log_format hw ส่ง X-Request-Id/X-Upstream · ล็อกที่ /var/log/hw/nginx_access.log",
+   "detail": "อ่าน DESIGN.md หัวข้อ 5 และ 7 ส่วนที่ 3 · ใช้ Node.js ไม่มี dependency ภายนอก (http ล้วน) · รูปแบบสตรีมเหมือน OpenAI chat.completion.chunk และมี choices[0].logprobs.content[] เมื่อ logprobs=true · ทดสอบด้วย curl -N"
+  },
+  {
+   "id": "B06",
+   "title": "Outbox Dispatcher แบบสตรีม (G4 4:1 · G5 · NOTIFY · upstream_stats)",
+   "size": "L",
+   "depends_on": [
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "skill": "review",
+   "worker": "cyolo",
+   "max_rounds": 2,
+   "difficulty": 3,
+   "timeout": 2400,
+   "output": "web/dispatcher/index.ts",
+   "done": "web/dispatcher/index.ts process แยกใน container web · claim ตาม SQL ใน DESIGN.md 6.2 (ล็อก dispatcher_state · seq เฉพาะครั้งแรก · ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ) · 8 worker · POST AI_BASE_URL/v1/chat/completions stream logprobs top_logprobs 1 temperature 0 max_tokens 256 model AI_MODEL พร้อม Bearer + X-Attempt · system prompt จาก web/lib/prompt.ts (ข้อความเดียวกับ results/train/prompt.md) · เขียน reply_draft ทีละ chunk + ttft_ms + pg NOTIFY · G5 ตาม 6.3 · ใช้ parse.ts + evaluate() · upstream_stats · หยุด/เปิดตาม paused · web/tests/dispatcher.test.ts ทดสอบลำดับ G4",
+   "detail": "อ่าน DESIGN.md หัวข้อ 3, 5, 6 · reply ร่างที่แสดงคือค่าของช่อง reply ที่ถอดจาก JSON บางส่วน (ไม่ใช่ JSON ดิบ) · รายการ PROCESSING ค้างเกิน 70 วินาทีนับเป็นไม่สำเร็จ 1 ครั้ง · timeout 60 วินาทีถึง chunk สุดท้าย · X-Upstream หลายค่า: ตัวสุดท้ายเป็นผล · โหมด GPU เปลี่ยนแค่ AI_BASE_URL"
+  },
+  {
+   "id": "B07",
+   "title": "API routes + SSE stream",
+   "size": "L",
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "timeout": 2400,
+   "output": "web/app/api/submit/route.ts",
+   "done": "route ครบ: POST /api/auth/login /api/auth/logout · POST /api/submit (JSON {lines, urgent} ตรวจ G1→G2→G3→G6 ก่อนเขียน · 429 + Retry-After: 60 · advisory lock) · GET /api/results · GET /api/items/[id] · GET /api/items/[id]/stream (SSE ผ่าน LISTEN) · POST /api/override (G8 · 403) · GET /api/report /api/report/csv · GET /api/telemetry · POST /api/test/reset /api/test/dispatcher · GET /api/health · middleware.ts",
+   "detail": "อ่าน DESIGN.md หัวข้อ 6, 7 · ใช้ฟังก์ชันจาก web/lib/* (ห้ามเขียนกติกาซ้ำ) · SSE ส่งค่า reply_draft ปัจจุบันทันทีที่เปิด แล้วส่งต่อทุก NOTIFY จนสถานะสุดท้าย"
+  },
+  {
+   "id": "B08",
+   "title": "หน้าเว็บทุกเส้นทาง + data-testid + build-stamp",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B07"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "timeout": 2400,
+   "output": "web/app/results/page.tsx",
+   "done": "หน้า /login /submit /results (+ กล่องแก้ป้าย) /results/[id] (reply-draft สตรีมด้วย EventSource + data-ttft-ms) /report /telemetry มี data-testid และ data-* ครบตาม DESIGN.md ส่วนที่ 4 · /results ไม่แบ่งหน้า ใหม่อยู่บน poll 2 วินาที · build-stamp ทุกหน้า · ผู้ไม่มีสิทธิ์ถูกพาไป /login · ใช้ web/public/logo.png",
+   "detail": "UI ภาษาไทย สีสถานะ OK เขียว WARN เหลือง ALERT แดง INVALID เทา ERROR ม่วง · แสดง category intent conf_pct · report-row data-alert=red เมื่อ rate10 < 600 · ห้ามคำนวณกติกาฝั่ง client"
+  },
+  {
+   "id": "B09",
+   "title": "เตรียมข้อมูล + QLoRA Qwen3-4B + prompt.md",
+   "size": "L",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 3,
+   "timeout": 2400,
+   "output": "ai/train/train_qlora.py",
+   "done": "ai/train/prepare_data.py โหลด bitext/Bitext-customer-support-llm-chatbot-training-dataset (HF_TOKEN จาก env) แบ่ง i mod 10 แล้วเลือก train 8,000 / val 800 ด้วย sorted(random.Random(4244117970).sample(...)) เขียน results/train/split.json DATA-CARD.md train.jsonl val.jsonl (เป้าหมาย JSON {category,intent,reply} reply = response 300 ตัวแรก) · ai/common/prompt.py + results/train/prompt.md (system prompt 11 หมวด 27 เจตนา ข้อความเดียวกับ web/lib/prompt.ts) · ai/train/train_qlora.py QLoRA 4-bit seed 4244117970 หยุดเองก่อน 50 นาที เขียน train-log.csv ทุก optimizer step และ val-log.csv (tag ทุกบรรทัด) train-config.json (method lora_rank epochs batch_size learning_rate) model-card.json curves.png adapter/ · ai/common/metrics.py (macro_f1_category acc_intent json_valid_pct ตามสูตร problem.md หัวข้อ 6 + unit test ตัวอย่าง 0.656) · requirements.txt · README.md",
+   "detail": "อ่าน problem.md หัวข้อ 2, 3, 6, 10 และ README-final.md รูปแบบไฟล์ผล + ระยะ M · แนวทาง /workspace/supporttriage/ref/labs/lab3_qlora/train.py (loss เฉพาะ token ของ assistant) · tag = hw-29b-axq9g1 · ts_utc ISO มิลลิวินาที Z · gpu_mem_mb จาก torch.cuda.memory_reserved · val_metric = val loss · ห้ามใช้แถว i mod 10 = 9 · เลือก batch/seq len ให้จบ >= 1 epoch ใน 45 นาทีบน 1 GPU ระดับ 24 GB (หรือใช้ 2 GPU ด้วย DDP ถ้ามี) · ไฟล์ผลเขียนลง RESULTS_DIR (ค่าเริ่มต้น /root/hw/results) · dry-run ได้ด้วย --max_steps 2 --limit 16"
+  },
+  {
+   "id": "B10",
+   "title": "GPU serving: vLLM + NGINX c1/c2/c3",
+   "size": "M",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "timeout": 1800,
+   "output": "ai/serve/start_c3.sh",
+   "done": "ai/serve/start_c1.sh (1 replica GPU0 :8001 --max-num-seqs 1) start_c2.sh (1 replica GPU0 :8001 continuous batching) start_c3.sh (2 replica GPU0 :8001 GPU1 :8002) stop_all.sh · vllm serve Qwen/Qwen3-4B-Instruct-2507 --enable-lora --lora-modules trained=<ADAPTER_DIR> --max-lora-rank ตาม train-config · --served-model-name baseline · --max-logprobs 5 · nginx.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN.md 5.6 (proxy_buffering off · least_conn · max_fails=1 fail_timeout=30s · log hw ที่ /root/hw/results/serving/ · include hw_api_key.conf ที่ไม่ commit · upstream 127.0.0.1 เท่านั้น) · ai/serve/README.md",
+   "detail": "อ่าน DESIGN.md หัวข้อ 1, 5 และ README-final.md การวัด Serving · แนวทาง /workspace/supporttriage/ref/labs/lab7_serving/{nginx.conf,cluster.sh,node.sh} · เปลี่ยนแบบด้วย nginx -s reload ล็อกต่อเนื่องไฟล์เดียว · start script รอ /health ทุกพอร์ตก่อนจบ · log ของ vLLM ลง /root/hw/results/serving/vllm_*.log"
+  },
+  {
+   "id": "B11",
+   "title": "วัดผล: eval validation + ชุดลับ · loadgen สตรีม · failover · summarize",
+   "size": "L",
+   "depends_on": [
+    "B09",
+    "B10"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "timeout": 2400,
+   "output": "ai/loadgen/loadgen.py",
+   "done": "ai/eval/eval_val.py → results/train/val_predictions.jsonl + COMPARE ค่าบน val (baseline+trained · มี truth) · ai/eval/eval_hidden.py → results/quality/baseline_predictions.jsonl และ predictions.jsonl (ORDER จาก nonce · 4 คำขอพร้อมกัน · 1 คำขอต่อรายการ · ไม่ส่งซ้ำ · ผ่าน http://127.0.0.1:8080 เท่านั้น · answer = JSON ที่ parse ได้หรือ null) · ai/loadgen/loadgen.py closed-loop stream ระดับ 1,2,4,8,16,32,64,128,256,512 warm-up 10 + วัด 60 หยุดเมื่อไม่ผ่าน SLO 2 ขั้นติดกัน เขียน loadgen_raw.jsonl ครบ (ttft_ms speed_tps completion_tokens) · ai/loadgen/failover.py · ai/loadgen/summarize.py → summary.json · ai/eval/compute_metrics.py",
+   "detail": "อ่าน README-final.md การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบไฟล์ผล · schema ของ predictions.jsonl และ problem.md หัวข้อ 6, 8 · แนวทาง /workspace/supporttriage/ref/labs/lab7_serving/loadgen.py · asyncio + aiohttp · stream_options include_usage · error ตามนิยามแทร็ก B · percentile nearest-rank · ใช้ ai/common/prompt.py และ metrics.py ของ B09 (อ่านอย่างเดียว) · unit test ของ summarize ด้วยข้อมูลสังเคราะห์"
+  },
+  {
+   "id": "B12",
+   "title": "Live Training Dashboard + สคริปต์จับภาพ timelapse",
+   "size": "M",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "timeout": 1800,
+   "output": "dashboard/capture.mjs",
+   "done": "ai/gpu_agent.py (127.0.0.1:9100) JSON nvidia-smi + train-log/val-log ล่าสุด + ความคืบหน้า eval + phase + sha สั้นของ ~/evidence · dashboard/server.mjs + index.html 1280x720 4 ช่องตาม README-final.md ขั้นที่ 4 · dashboard/capture.mjs (Playwright) จับ Vast.ai Instances ด้วย storage state เบลออีเมล ยอดเงิน API key แล้วจับ dashboard ทุก 20 วินาที JPEG q70 กว้าง 1280 ชื่อ train_0001.jpg/eval_0001.jpg แล้ว scp ขึ้นเครื่องเช่า · dashboard/backcheck.mjs · dashboard/README.md",
+   "detail": "อ่าน README-final.md หัวข้อ ระบบหลักฐาน ขั้นที่ 4 และ 7 · ค่า SSH host/port, storage state path, phase prefix จาก argument หรือ env · storage state ต้องอยู่นอก repo · ภาพไม่เกิน 150 KB"
+  },
+  {
+   "id": "B13",
+   "title": "รวมระบบ · docker compose โหมดจำลอง · smoke test",
+   "size": "M",
+   "depends_on": [
+    "B06",
+    "B08",
+    "B11",
+    "B12"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "timeout": 2400,
+   "exclusive": true,
+   "output": "TEST.md",
+   "done": "cp .env.example .env && docker compose -p supporttriage up -d --build สำเร็จ · /api/health 200 ภายใน 600 วินาที · ล็อกอิน 4 บัญชี · ส่งข้อความค่าขอบของ TEST-DATA.md และ TC-R1..R4 TC-PRI แล้วสถานะตรงทุกข้อ · TC-SSE-1 reply-draft ยาวขึ้น >= 3 ครั้ง · ชุด 30 ข้อความเสร็จภายใน 60 วินาที และ logs/nginx_access.log มี 2 upstream · fail2/poison · vitest ผ่าน · TEST.md บันทึกคำสั่งและผลจริง แล้ว docker compose -p supporttriage down -v",
+   "detail": "ก่อนเริ่ม: เครื่องนี้มีอีกโปรเจกต์ (coolercheck) ใช้พอร์ต 3430 เหมือนกัน · ตรวจด้วย docker ps --filter label=com.docker.compose.project=coolercheck -q ถ้ายังมี container ให้รอ (sleep 30 วนซ้ำ ไม่เกิน 30 นาที) ห้ามหยุดหรือลบ container ของ coolercheck เอง · แก้ไฟล์ของบล็อกอื่นได้เพื่อให้รวมกันทำงาน · smoke test ด้วย curl หรือ node · ตรวจว่าไม่มี secret ใน repo · ปิด container ทั้งหมดของ project supporttriage หลังทดสอบ"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|${STUDENT_TAG}';
+
+upstream vllm_pool {
+    zone mock_pool 64k;
+    least_conn;
+    server mock-ai-0:8001 max_fails=1 fail_timeout=30s;
+    server mock-ai-1:8002 max_fails=1 fail_timeout=30s;
+}
+server {
+    listen 8080;
+    access_log /var/log/hw/nginx_access.log hw;
+    error_log /var/log/hw/nginx_error.log warn;
+    client_max_body_size 32m;
+    location / {
+        if ($http_authorization != "Bearer ${AI_API_KEY}") { return 401; }
+        proxy_pass http://vllm_pool;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 60s;
+        proxy_next_upstream error timeout non_idempotent;
+        proxy_set_header X-Request-Id $request_id;
+        add_header X-Request-Id $request_id always;
+        add_header X-Upstream $upstream_addr always;
+    }
+}
