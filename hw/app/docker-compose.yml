@@ -48,7 +48,7 @@ services:
   web:
     build: ./web
     ports:
-      - "3430:3430"
+      - "${WEB_PORT:-3430}:3430"
     depends_on:
       db:
         condition: service_healthy
