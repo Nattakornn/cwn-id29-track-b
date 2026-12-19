@@ -1,0 +1,37 @@
+{
+  "tag": "hw-29b-axq9g1",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "train_seconds": 1099.5,
+  "best_epoch": 2.0,
+  "best_step": 1000,
+  "best_val_loss": 0.45975,
+  "val_loss_before": 2.885738,
+  "method": "qlora",
+  "lora_rank": 16,
+  "seed": 4244117970,
+  "serve": "vllm serve Qwen/Qwen3-4B-Instruct-2507 --enable-lora --max-lora-rank 16 --lora-modules trained=<adapter dir>",
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "922505f834337813bc508ed95c340bf6986618fbd998a686d00fcf784cd533f5",
+      "bytes": 122331945
+    }
+  ],
+  "adapter_files": [
+    {
+      "name": "README.md",
+      "sha256": "ef3bd701fb4b4be36749ecac8064a7bfb221442baa2cc593eb2cf34981a25d87",
+      "bytes": 5208
+    },
+    {
+      "name": "adapter_config.json",
+      "sha256": "0a54f8bd70884d0303954a0b6635cc52a8d9a77fb06a72b546bebb462f8015c1",
+      "bytes": 1207
+    },
+    {
+      "name": "adapter_model.safetensors",
+      "sha256": "596fe0be565a3c7a6ebb237e51b7141792bfd56d99e0ce274b27315ecd646040",
+      "bytes": 132187888
+    }
+  ]
+}

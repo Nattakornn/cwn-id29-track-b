@@ -85,6 +85,7 @@ PY
 render_nginx() {
     cat <<'NGINX'
 worker_processes auto;
+worker_rlimit_nofile 65535;
 pid /run/supporttriage/nginx.pid;
 error_log /root/hw/results/serving/nginx_error.log warn;
 events { worker_connections 4096; }

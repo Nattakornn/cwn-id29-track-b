@@ -1,0 +1,12 @@
+{
+  "name": "supporttriage-dashboard",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "capture": "node capture.mjs",
+    "backcheck": "node backcheck.mjs"
+  },
+  "dependencies": { "playwright": "1.65.0" }
+}

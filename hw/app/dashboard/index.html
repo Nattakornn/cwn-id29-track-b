@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>SupportTriage · Live Training Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;background:#09111f;color:#eef5ff;font:16px Arial,sans-serif;padding:0 16px}
+header,h2,.line{display:flex;align-items:center;justify-content:space-between}
+header{height:64px;font:16px monospace}strong{font:700 21px Arial}time,b{color:#61efd1}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:337px 291px;gap:12px}
+section{background:#101e31;border:1px solid #293c54;border-radius:12px;overflow:hidden;min-width:0}
+h2{font-size:18px;margin:0;padding:0 18px;height:40px}small,.detail{font:15px monospace;color:#b6c8df}
+#vast{display:block;width:100%;height:295px;object-fit:contain}
+#gpu,#eval{padding:0 18px;overflow:auto;height:calc(100% - 40px)}
+article{border-top:1px solid #2b4059;padding:15px 0;font:17px monospace}
+.line{margin-bottom:9px}.detail{margin-top:8px}progress{display:block;width:100%;height:14px;accent-color:#45dfc4}
+#gpu progress{width:60%}#gpu .line:last-child progress{accent-color:#ffbc73}
+canvas{display:block;margin:auto}#stats{padding:6px 18px;font:15px monospace}
+#status{color:#ffbc73}#status[data-live=yes]{color:#61efd1}
+</style>
+<header><strong>SupportTriage</strong><span id="status">CONNECTING</span><span id="meta"></span><time></time></header>
+<main>
+<section><h2>Vast.ai <small>Instances</small></h2><img id="vast" alt="Waiting for capture"></section>
+<section><h2>GPU activity <small>nvidia-smi</small></h2><div id="gpu"></div></section>
+<section><h2>Loss by step <small><b>Train</b> · <span style="color:#ffbc73">Validation</span></small></h2>
+<canvas width="590" height="205"></canvas><div id="stats"></div></section>
+<section><h2>Eval progress <small>Responses by upstream</small></h2><div id="eval"></div></section>
+</main>
+<script>
+const $ = selector => document.querySelector(selector);
+function clock(){ $('time').textContent = new Date().toISOString().slice(0,19).replace('T',' ')+' UTC'; }
+clock(); setInterval(clock, 250);
+function add(parent, tag, text='', cls=''){
+  const el=document.createElement(tag);
+  el.className=cls; el.textContent=text; parent.append(el); return el;
+}
+function bar(parent,value,max){
+  const p=add(parent,'progress');
+  if (+max>0 && Number.isFinite(+value)){p.max=+max;p.value=+value;}
+}
+function plot(train,val){
+  const ctx=$('canvas').getContext('2d');
+  ctx.clearRect(0,0,590,205);ctx.font='14px monospace';ctx.fillStyle='#b6c8df';
+  const points=(rows,key)=>rows.map(r=>[+r.step,+r[key]]).filter(p=>p.every(Number.isFinite));
+  const series=[points(train,'train_loss'),points(val,'val_loss')];
+  const all=series.flat();
+  if(!all.length) return ctx.fillText('Waiting for training logs',18,105);
+  const maxStep=Math.max(1,...all.map(p=>p[0])), maxLoss=Math.max(.001,...all.map(p=>p[1]));
+  for(let i=0;i<=4;i++){
+    const y=174-i*39;
+    ctx.fillStyle='#293c54';ctx.fillRect(55,y,515,1);ctx.fillStyle='#b6c8df';
+    ctx.fillText((maxLoss*i/4).toFixed(2),3,y+4);
+    ctx.fillText(Math.round(maxStep*i/4),49+i*128,198);
+  }
+  series.forEach((data,i)=>{
+    ctx.strokeStyle=ctx.fillStyle=i?'#ffbc73':'#61efd1';ctx.lineWidth=2;ctx.beginPath();
+    for(const [s,l] of data){
+      const x=55+s/maxStep*515,y=174-l/maxLoss*156;
+      ctx.lineTo(x,y);if(i||data.length===1)ctx.fillRect(x-3,y-3,6,6);
+    }
+    ctx.stroke();
+  });
+}
+function draw(d){
+  $('#meta').textContent='nonce '+d.nonce+'   ·   sha '+(d.sha||'—')+'   ·   phase '+(d.phase||'—');
+  $('#gpu').replaceChildren();
+  for(const g of d.gpus){
+    const a=add($('#gpu'),'article');
+    add(a,'div','GPU '+g.index+'   '+g.name,'line');
+    bar(add(a,'div','Util '+g.util+'%','line'),g.util,100);
+    bar(add(a,'div',g.used_mib+' / '+g.total_mib+' MiB','line'),g.used_mib,g.total_mib);
+  }
+  if(!d.gpus.length)$('#gpu').textContent='nvidia-smi unavailable';
+  plot(d.train,d.val);
+  const t=d.train.at(-1), v=d.val.at(-1);
+  $('#stats').textContent='Step '+(t?.step??'—')+'   Train '+(t?.train_loss??'—')+'   Val '+(v?.val_loss??'—')+'   Val metric '+(v?.val_metric??'—');
+  $('#eval').replaceChildren();
+  for(const [model,r] of Object.entries(d.eval)){
+    const a=add($('#eval'),'article'), line=add(a,'div',model.toUpperCase(),'line');
+    add(line,'b',r.done+' / '+(r.total??'?'));add(line,'span','Errors '+r.errors);
+    bar(a,r.done,r.total);
+    add(a,'div',Object.entries(r.upstreams).map(([u,n])=>u+' × '+n).join('   ·   ')||'No responses yet','detail');
+  }
+  const ready=d.gpus.length>=2 && d.sha && d.phase && d.nonce;
+  $('#status').textContent=ready?'LIVE':'INCOMPLETE';
+  $('#status').dataset.live=ready?'yes':'no';
+  document.body.dataset.phase=d.phase;
+}
+async function refresh(){
+  try{
+    const res=await fetch('/agent');
+    if(!res.ok)throw Error();
+    draw(await res.json());
+  }catch{
+    $('#status').textContent='AGENT OFFLINE';$('#status').dataset.live='no';
+  }finally{setTimeout(refresh,2000);}
+}
+async function latest(){
+  const img=$('#vast');
+  if(img.src.startsWith('data:'))return;
+  try{
+    const res=await fetch('/vast.png');
+    if(res.status===200){
+      const blob=await res.blob();
+      if(img.src.startsWith('data:'))return;
+      URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(blob);
+    }
+  }finally{setTimeout(latest,4000);}
+}
+refresh();latest();
+</script>
+</html>

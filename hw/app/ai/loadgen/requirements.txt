@@ -1,0 +1,2 @@
+# ai/loadgen + ai/eval (GPU host, Python 3.11). Only aiohttp is needed; dry-runs use it for the mock too.
+aiohttp>=3.9
