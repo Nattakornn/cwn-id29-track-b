@@ -7,13 +7,16 @@ export type StoredUser = SessionUser & { password_hash: string };
 const MOCK_PASSWORD = "Hw-test-pass";
 
 // The seed must hash these fixture passwords before inserting users.
+// Mock mode uses the fixture password. Other modes (gpu) seed the same four accounts
+// only when SEED_PASSWORD is set in the environment, so no real password lives in the repository.
 export function mockAccounts(): (Account & { password: string })[] {
-  if (process.env.AI_MODE !== "mock") return [];
+  const password = process.env.AI_MODE === "mock" ? MOCK_PASSWORD : process.env.SEED_PASSWORD;
+  if (!password) return [];
   return [
-    { username: "staff1", role: "staff", unit_id: "U1", password: MOCK_PASSWORD },
-    { username: "staff2", role: "staff", unit_id: "U2", password: MOCK_PASSWORD },
-    { username: "reviewer1", role: "reviewer", unit_id: null, password: MOCK_PASSWORD },
-    { username: "admin1", role: "admin", unit_id: null, password: MOCK_PASSWORD },
+    { username: "staff1", role: "staff", unit_id: "U1", password },
+    { username: "staff2", role: "staff", unit_id: "U2", password },
+    { username: "reviewer1", role: "reviewer", unit_id: null, password },
+    { username: "admin1", role: "admin", unit_id: null, password },
   ];
 }
 
