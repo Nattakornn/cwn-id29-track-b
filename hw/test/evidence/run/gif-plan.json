@@ -1,0 +1,920 @@
+[
+ {
+  "tc": "TC-R1-1",
+  "title": "TC-R1-1 R1 money conf 74 below 75 → WARN",
+  "status": "passed",
+  "duration_ms": 4091,
+  "sources": [
+   "g1-rules-TC-R1-1-R1-money-conf-74-below-75-→-WARN-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.52,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R1-2",
+  "title": "TC-R1-2 R1 money conf 75 at line → ALERT",
+  "status": "passed",
+  "duration_ms": 3805,
+  "sources": [
+   "g1-rules-TC-R1-2-R1-money-conf-75-at-line-→-ALERT-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.28,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R1-3",
+  "title": "TC-R1-3 R1 money conf 76 above line → ALERT",
+  "status": "passed",
+  "duration_ms": 3877,
+  "sources": [
+   "g1-rules-TC-R1-3-R1-money-conf-76-above-line-→-ALERT-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R1-4",
+  "title": "TC-R1-4 R1 money category CANCEL 75 → ALERT",
+  "status": "passed",
+  "duration_ms": 3905,
+  "sources": [
+   "g1-rules-TC-R1-4-R1-money-category-CANCEL-75-→-ALERT-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.68,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R1-5",
+  "title": "TC-R1-5 R1 money category PAYMENT 75 → ALERT",
+  "status": "passed",
+  "duration_ms": 3859,
+  "sources": [
+   "g1-rules-TC-R1-5-R1-money-category-PAYMENT-75-→-ALERT-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.64,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R2-1",
+  "title": "TC-R2-1 R2 other category conf 59 below 60 → WARN",
+  "status": "passed",
+  "duration_ms": 4203,
+  "sources": [
+   "g1-rules-TC-R2-1-R2-other-category-conf-59-below-60-→-WARN-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 6.0,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R2-2",
+  "title": "TC-R2-2 R2 other category conf 60 at line → OK",
+  "status": "passed",
+  "duration_ms": 4032,
+  "sources": [
+   "g1-rules-TC-R2-2-R2-other-category-conf-60-at-line-→-OK-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.84,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R2-3",
+  "title": "TC-R2-3 R2 other category conf 61 above line → OK",
+  "status": "passed",
+  "duration_ms": 3933,
+  "sources": [
+   "g1-rules-TC-R2-3-R2-other-category-conf-61-above-line-→-OK-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.76,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R3-1",
+  "title": "TC-R3-1 R3 reply draft 19 chars below 20 → WARN",
+  "status": "passed",
+  "duration_ms": 4995,
+  "sources": [
+   "g1-rules-TC-R3-1-R3-reply-draft-19-chars-below-20-→-WARN-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 6.84,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R3-2",
+  "title": "TC-R3-2 R3 reply draft 20 chars at line → OK",
+  "status": "passed",
+  "duration_ms": 4959,
+  "sources": [
+   "g1-rules-TC-R3-2-R3-reply-draft-20-chars-at-line-→-OK-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 6.72,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R3-3",
+  "title": "TC-R3-3 R3 reply draft 21 chars above line → OK",
+  "status": "passed",
+  "duration_ms": 4949,
+  "sources": [
+   "g1-rules-TC-R3-3-R3-reply-draft-21-chars-above-line-→-OK-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 6.72,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R4-1",
+  "title": "TC-R4-1 R4 message length 4 (\"help\") → INVALID",
+  "status": "passed",
+  "duration_ms": 3864,
+  "sources": [
+   "g1-rules-TC-R4-1-R4-message-length-4-help-→-INVALID-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.68,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R4-2",
+  "title": "TC-R4-2 R4 message length 5 (\"helps\") → OK",
+  "status": "passed",
+  "duration_ms": 3874,
+  "sources": [
+   "g1-rules-TC-R4-2-R4-message-length-5-helps-→-OK-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.68,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R4-3",
+  "title": "TC-R4-3 R4 message length 6 (\"help!!\") → OK",
+  "status": "passed",
+  "duration_ms": 3895,
+  "sources": [
+   "g1-rules-TC-R4-3-R4-message-length-6-help-→-OK-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.68,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R4-4",
+  "title": "TC-R4-4 R4 category outside the list (BILLING) → INVALID",
+  "status": "passed",
+  "duration_ms": 3901,
+  "sources": [
+   "g1-rules-TC-R4-4-R4-catego-12201--the-list-BILLING-→-INVALID-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.68,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-R4-5",
+  "title": "TC-R4-5 R4 length counted after trim (\"   help   \") → INVALID",
+  "status": "failed",
+  "duration_ms": 3885,
+  "sources": [
+   "g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.64,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-PRI-1",
+  "title": "TC-PRI-1 G7 R1 ALERT + R3 WARN → ALERT",
+  "status": "passed",
+  "duration_ms": 3870,
+  "sources": [
+   "g1-rules-TC-PRI-1-G7-R1-ALERT-R3-WARN-→-ALERT-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.28,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-PRI-2",
+  "title": "TC-PRI-2 G7 R4 INVALID + R1 ALERT → INVALID",
+  "status": "passed",
+  "duration_ms": 3842,
+  "sources": [
+   "g1-rules-TC-PRI-2-G7-R4-INVALID-R1-ALERT-→-INVALID-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-PRI-3",
+  "title": "TC-PRI-3 G7 R2 WARN + R3 WARN → WARN",
+  "status": "passed",
+  "duration_ms": 3887,
+  "sources": [
+   "g1-rules-TC-PRI-3-G7-R2-WARN-R3-WARN-→-WARN-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-SSE-1",
+  "title": "TC-SSE-1 reply draft streams over SSE and grows at least 3 times before the final status",
+  "status": "passed",
+  "duration_ms": 3419,
+  "sources": [
+   "g1-rules-TC-SSE-1-reply-dr-33424-mes-before-the-final-status-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.24,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-AUTH-1",
+  "title": "TC-AUTH-1 login works for all 4 accounts and a wrong password is refused",
+  "status": "passed",
+  "duration_ms": 4670,
+  "sources": [
+   "g2a-auth-TC-AUTH-1-login-w-2554f-a-wrong-password-is-refused-chromium/video.webm",
+   "g2a-auth-TC-AUTH-1-login-w-2554f-a-wrong-password-is-refused-chromium/video-admin1/page@3589c78cff3a76c8125bc298231db41b.webm",
+   "g2a-auth-TC-AUTH-1-login-w-2554f-a-wrong-password-is-refused-chromium/video-reviewer1/page@d161cb8aa7aa3e9c413903f7c2a45624.webm",
+   "g2a-auth-TC-AUTH-1-login-w-2554f-a-wrong-password-is-refused-chromium/video-staff2/page@92822fbb9ec4dd4fa64a0becce35bc3f.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 17.36,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-AUTH-2",
+  "title": "TC-AUTH-2 after logout pages that need a login are closed",
+  "status": "passed",
+  "duration_ms": 1564,
+  "sources": [
+   "g2a-auth-TC-AUTH-2-after-l-37fab-hat-need-a-login-are-closed-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 3.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G12-3",
+  "title": "TC-G12-3 staff1 cannot open /telemetry or /report · anonymous users go to /login",
+  "status": "passed",
+  "duration_ms": 2263,
+  "sources": [
+   "g2a-auth-TC-G12-3-staff1-c-710c2-anonymous-users-go-to-login-chromium/video.webm",
+   "g2a-auth-TC-G12-3-staff1-c-710c2-anonymous-users-go-to-login-chromium/video-anonymous/page@ce1b8b1b414445fc5c7ab02aa9b5ba41.webm",
+   "g2a-auth-TC-G12-3-staff1-c-710c2-anonymous-users-go-to-login-chromium/video-reviewer1/page@d0b379716019cdef41b72a13daa9fe6f.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 10.64,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G12-4",
+  "title": "TC-G12-4 /telemetry shows no customer text or reply draft",
+  "status": "passed",
+  "duration_ms": 4229,
+  "sources": [
+   "g2a-auth-TC-G12-4-telemetr-31db3-ustomer-text-or-reply-draft-chromium/video.webm",
+   "g2a-auth-TC-G12-4-telemetr-31db3-ustomer-text-or-reply-draft-chromium/video-staff1/page@3edf8f67bb22acd8c0ef342b5ddb8a6f.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 11.92,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-STAMP-1",
+  "title": "TC-STAMP-1 build-stamp on every page",
+  "status": "passed",
+  "duration_ms": 2584,
+  "sources": [
+   "g2a-auth-TC-STAMP-1-build-stamp-on-every-page-chromium/video.webm",
+   "g2a-auth-TC-STAMP-1-build-stamp-on-every-page-chromium/video-admin1/page@61a459492ddf728e36dc62466211011d.webm",
+   "g2a-auth-TC-STAMP-1-build-stamp-on-every-page-chromium/video-reviewer1/page@0ff119461d4fc0e6ea075c940422b868.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 11.4,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-API-1",
+  "title": "TC-API-1 health and the test API (reset · dispatcher · key required)",
+  "status": "passed",
+  "duration_ms": 12907,
+  "sources": [
+   "g2a-auth-TC-API-1-health-a-28792--dispatcher-·-key-required--chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2a-auth-TC-API-1-health-a-28792--dispatcher-·-key-required--chromium/video-reviewer1/page@c7639ea77937feac8742f7ecb5ee7a73.webm"
+  ],
+  "source_seconds": 14.72,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-SCOPE-1",
+  "title": "TC-SCOPE-1 no automatic reply to customers and no calls to outside services",
+  "status": "passed",
+  "duration_ms": 3935,
+  "sources": [
+   "g2a-auth-TC-SCOPE-1-no-aut-225cd-o-calls-to-outside-services-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.76,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-BUG-1",
+  "title": "TC-BUG-1 BUG_MODE of this run · control case R1 74 → WARN",
+  "status": "passed",
+  "duration_ms": 3859,
+  "sources": [
+   "g2a-auth-TC-BUG-1-BUG-MODE-73aa8-·-control-case-R1-74-→-WARN-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.36,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G12-1",
+  "title": "TC-G12-1 staff2 cannot see U1 items · reviewer1 sees every unit",
+  "status": "passed",
+  "duration_ms": 6047,
+  "sources": [
+   "g2a-auth-TC-G12-1-staff2-c-e5bcc-·-reviewer1-sees-every-unit-chromium/video.webm",
+   "g2a-auth-TC-G12-1-staff2-c-e5bcc-·-reviewer1-sees-every-unit-chromium/video-reviewer1/page@f3a282049814c42d8b1fbc2c88a78f3b.webm",
+   "g2a-auth-TC-G12-1-staff2-c-e5bcc-·-reviewer1-sees-every-unit-chromium/video-staff1/page@6a4369c12a825df60f46c838942244a8.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 18.84,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G12-2",
+  "title": "TC-G12-2 admin1 cannot submit or override",
+  "status": "passed",
+  "duration_ms": 1954,
+  "sources": [
+   "g2a-auth-TC-G12-2-admin1-cannot-submit-or-override-chromium/video.webm",
+   "g2a-auth-TC-G12-2-admin1-cannot-submit-or-override-chromium/video-reviewer1/page@5c4ee58e7f7055673e22b878dd735bcc.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 7.44,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G1-1",
+  "title": "TC-G1-1 batches of 1 and 30 lines are accepted · 1 row per line",
+  "status": "passed",
+  "duration_ms": 8276,
+  "sources": [
+   "g2b-submit-TC-G1-1-batches-a2de1-e-accepted-·-1-row-per-line-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 10.08,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G1-2",
+  "title": "TC-G1-2 a batch of 31 lines is rejected as a whole",
+  "status": "passed",
+  "duration_ms": 2445,
+  "sources": [
+   "g2b-submit-TC-G1-2-a-batch-7845d-ines-is-rejected-as-a-whole-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 4.16,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G1-3",
+  "title": "TC-G1-3 an empty textarea is rejected",
+  "status": "passed",
+  "duration_ms": 3847,
+  "sources": [
+   "g2b-submit-TC-G1-3-an-empty-textarea-is-rejected-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.6,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G2-1",
+  "title": "TC-G2-1 messages of 499 and 500 characters are accepted",
+  "status": "passed",
+  "duration_ms": 4071,
+  "sources": [
+   "g2b-submit-TC-G2-1-message-cfe6a-500-characters-are-accepted-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.88,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G2-2",
+  "title": "TC-G2-2 one 501-character line rejects the whole batch",
+  "status": "passed",
+  "duration_ms": 2323,
+  "sources": [
+   "g2b-submit-TC-G2-2-one-501-04950-ine-rejects-the-whole-batch-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 4.08,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G2-3",
+  "title": "TC-G2-3 the mock prefix is not counted in the 500 limit",
+  "status": "passed",
+  "duration_ms": 4842,
+  "sources": [
+   "g2b-submit-TC-G2-3-the-moc-4ef2b-ot-counted-in-the-500-limit-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 6.64,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G2-4",
+  "title": "TC-G2-4 length is counted in code points after trimming",
+  "status": "passed",
+  "duration_ms": 1621,
+  "sources": [
+   "g2b-submit-TC-G2-4-length--d4b1b--code-points-after-trimming-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 3.12,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G2-5",
+  "title": "TC-G2-5 an empty or blank line in the middle rejects the whole batch",
+  "status": "passed",
+  "duration_ms": 3257,
+  "sources": [
+   "g2b-submit-TC-G2-5-an-empt-84d40-dle-rejects-the-whole-batch-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.04,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G3-1",
+  "title": "TC-G3-1 urgent batches of 4 and 5 are accepted · data-urgent=\"true\"",
+  "status": "passed",
+  "duration_ms": 5908,
+  "sources": [
+   "g2b-submit-TC-G3-1-urgent--8deab-ccepted-·-data-urgent-true--chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 7.6,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G3-2",
+  "title": "TC-G3-2 an urgent batch of 6 is rejected as a whole",
+  "status": "passed",
+  "duration_ms": 2466,
+  "sources": [
+   "g2b-submit-TC-G3-2-an-urge-1becb-of-6-is-rejected-as-a-whole-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 4.24,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-RES-1",
+  "title": "TC-RES-1 newest on top · all attributes · updates without reload",
+  "status": "passed",
+  "duration_ms": 4551,
+  "sources": [
+   "g2b-submit-TC-RES-1-newest-62197-es-·-updates-without-reload-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 6.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-MOCK-1",
+  "title": "TC-MOCK-1 category · intent · confidence · draft length follow the mock prefix (11 categories)",
+  "status": "passed",
+  "duration_ms": 7772,
+  "sources": [
+   "g2b-submit-TC-MOCK-1-categ-04cd6--mock-prefix-11-categories--chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 9.28,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-DISP-1",
+  "title": "TC-DISP-1 each item stores X-Request-Id and X-Upstream that match the NGINX log",
+  "status": "passed",
+  "duration_ms": 4110,
+  "sources": [
+   "g2b-submit-TC-DISP-1-each--2bdb4-am-that-match-the-NGINX-log-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.6,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G4-1",
+  "title": "TC-G4-1 at most 4 urgent in a row while normal items wait (4 : 1)",
+  "status": "passed",
+  "duration_ms": 9058,
+  "sources": [
+   "g2c-queue-TC-G4-1-at-most--e2e58-hile-normal-items-wait-4-1--chromium/video.webm",
+   "g2c-queue-TC-G4-1-at-most--e2e58-hile-normal-items-wait-4-1--chromium/video-reviewer1/page@873ff209ceaa2dcd69d006aa8ddcf52f.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 14.16,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G4-2",
+  "title": "TC-G4-2 no normal item waiting → any number of urgent in a row",
+  "status": "passed",
+  "duration_ms": 4265,
+  "sources": [
+   "g2c-queue-TC-G4-2-no-norma-a67d2-y-number-of-urgent-in-a-row-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.68,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-TEL-1",
+  "title": "TC-TEL-1 telemetry-pending = P (normal QUEUED + PROCESSING only)",
+  "status": "passed",
+  "duration_ms": 22892,
+  "sources": [
+   "g2c-queue-TC-TEL-1-telemet-cc9a7-mal-QUEUED-PROCESSING-only--chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2c-queue-TC-TEL-1-telemet-cc9a7-mal-QUEUED-PROCESSING-only--chromium/video-staff1/page@1436f2d9a480da68aae8572b996aa1e5.webm"
+  ],
+  "source_seconds": 24.64,
+  "speed": 1.27,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G5-1",
+  "title": "TC-G5-1 fail2 succeeds on attempt 3 · poison ends ERROR · others once",
+  "status": "passed",
+  "duration_ms": 6133,
+  "sources": [
+   "g2c-queue-TC-G5-1-fail2-su-3edf5-on-ends-ERROR-·-others-once-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 7.6,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G5-2",
+  "title": "TC-G5-2 no 4th attempt · an ERROR message can be sent again",
+  "status": "passed",
+  "duration_ms": 41660,
+  "sources": [
+   "g2c-queue-TC-G5-2-no-4th-a-ccf6a-R-message-can-be-sent-again-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2c-queue-TC-G5-2-no-4th-a-ccf6a-R-message-can-be-sent-again-chromium/video-admin1/page@535c83e30a45d0d00568abafaef1717a.webm"
+  ],
+  "source_seconds": 43.12,
+  "speed": 2.22,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G6-1",
+  "title": "TC-G6-1 P + n = 199 and 200 → accepted",
+  "status": "passed",
+  "duration_ms": 1951,
+  "sources": [
+   "g2c-queue-TC-G6-1-P-n-199-and-200-→-accepted-chromium/video.webm",
+   "g2c-queue-TC-G6-1-P-n-199-and-200-→-accepted-chromium/video-admin1/page@2193bd6177a4ba3950b3ce942ccdcdc2.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 7.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G6-2",
+  "title": "TC-G6-2 P + n = 201 → 429 + Retry-After: 60, whole batch rejected",
+  "status": "passed",
+  "duration_ms": 2102,
+  "sources": [
+   "g2c-queue-TC-G6-2-P-n-201--073d5-ter-60-whole-batch-rejected-chromium/video.webm",
+   "g2c-queue-TC-G6-2-P-n-201--073d5-ter-60-whole-batch-rejected-chromium/video-admin1/page@e4e71ce790ddf800c6d7633a4c92212f.webm",
+   "g2c-queue-TC-G6-2-P-n-201--073d5-ter-60-whole-batch-rejected-chromium/video-staff1/page@8ca6acc28a355357048f5ffeead08d94.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 11.2,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G6-3",
+  "title": "TC-G6-3 P + n = 209 → Retry-After: 120",
+  "status": "passed",
+  "duration_ms": 1951,
+  "sources": [
+   "g2c-queue-TC-G6-3-P-n-209-→-Retry-After-120-chromium/video.webm",
+   "g2c-queue-TC-G6-3-P-n-209-→-Retry-After-120-chromium/video-admin1/page@11a40412c54d545caed8c132e330c16d.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 7.4,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G6-4",
+  "title": "TC-G6-4 queue full: urgent batch still accepted and not counted in P",
+  "status": "passed",
+  "duration_ms": 40527,
+  "sources": [
+   "g2c-queue-TC-G6-4-queue-fu-98ceb-cepted-and-not-counted-in-P-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2c-queue-TC-G6-4-queue-fu-98ceb-cepted-and-not-counted-in-P-chromium/video-admin1/page@90c323f41b617034a7434c2a2128b78e.webm"
+  ],
+  "source_seconds": 42.32,
+  "speed": 2.18,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G8-3",
+  "title": "TC-G8-3 11-character and Thai reasons are accepted",
+  "status": "passed",
+  "duration_ms": 4945,
+  "sources": [
+   "g2d-review-TC-G8-3-11-char-97bfe-d-Thai-reasons-are-accepted-chromium/video.webm",
+   "g2d-review-TC-G8-3-11-char-97bfe-d-Thai-reasons-are-accepted-chromium/video-staff1/page@3a307059bc02d54b111cad0ebc4f22c8.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 11.32,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G8-4",
+  "title": "TC-G8-4 only the reviewer can override · unfinished rows cannot be overridden",
+  "status": "passed",
+  "duration_ms": 7852,
+  "sources": [
+   "g2d-review-TC-G8-4-only-th-23078-d-rows-cannot-be-overridden-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2d-review-TC-G8-4-only-th-23078-d-rows-cannot-be-overridden-chromium/video-admin1/page@4e110043eb2da4a3cfdf821044b06e02.webm",
+   "g2d-review-TC-G8-4-only-th-23078-d-rows-cannot-be-overridden-chromium/video-staff1/page@8783525e9f3df171450a73f38aff6ede.webm",
+   "g2d-review-TC-G8-4-only-th-23078-d-rows-cannot-be-overridden-chromium/video-staff1/page@dea927054d14981d30dc0540df8f16fd.webm"
+  ],
+  "source_seconds": 9.56,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G8-5",
+  "title": "TC-G8-5 repeated overrides append history with user · time · reason",
+  "status": "passed",
+  "duration_ms": 5445,
+  "sources": [
+   "g2d-review-TC-G8-5-repeate-2047c-y-with-user-·-time-·-reason-chromium/video.webm",
+   "g2d-review-TC-G8-5-repeate-2047c-y-with-user-·-time-·-reason-chromium/video-staff1/page@88735cb2c185f55d56c2c8c8ec1805b1.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 11.2,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G9-2",
+  "title": "TC-G9-2 divisor 0 → NA · default date = today in Asia/Bangkok",
+  "status": "passed",
+  "duration_ms": 5428,
+  "sources": [
+   "g2d-review-TC-G9-2-divisor-9ac5b--date-today-in-Asia-Bangkok-chromium/video.webm",
+   "g2d-review-TC-G9-2-divisor-9ac5b--date-today-in-Asia-Bangkok-chromium/video-staff1/page@c8ee8c20bd7e2035f0ee3bc20965ce4b.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 14.24,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-RES-2",
+  "title": "TC-RES-2 ≥ 300 rows on one page, no paging",
+  "status": "passed",
+  "duration_ms": 59945,
+  "sources": [
+   "g2d-review-TC-RES-2-≥-300-rows-on-one-page-no-paging-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2d-review-TC-RES-2-≥-300-rows-on-one-page-no-paging-chromium/video-admin1/page@28ffde5c563e71b3e03d6e314798f7e2.webm",
+   "g2d-review-TC-RES-2-≥-300-rows-on-one-page-no-paging-chromium/video-staff1/page@0e836f0e736f2b14d96ddf26555702aa.webm"
+  ],
+  "source_seconds": 61.68,
+  "speed": 3.17,
+  "max_colors": 32
+ },
+ {
+  "tc": "TC-G8-1",
+  "title": "TC-G8-1 a 9-character reason is refused",
+  "status": "passed",
+  "duration_ms": 5251,
+  "sources": [
+   "g2d-review-TC-G8-1-a-9-character-reason-is-refused-chromium/video.webm",
+   "g2d-review-TC-G8-1-a-9-character-reason-is-refused-chromium/video-staff1/page@4a12735275563f0cd7d0045954da38d9.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 10.8,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G8-2",
+  "title": "TC-G8-2 a 10-character reason is accepted · original label kept",
+  "status": "passed",
+  "duration_ms": 3374,
+  "sources": [
+   "g2d-review-TC-G8-2-a-10-ch-f8666-epted-·-original-label-kept-chromium/video.webm",
+   "g2d-review-TC-G8-2-a-10-ch-f8666-epted-·-original-label-kept-chromium/video-staff1/page@88277751f4ee62d6b305d8f33c8a25c4.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 7.84,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G9-1",
+  "title": "TC-G9-1 OK rate 66.7 and half-up rounding 6.3 · INVALID not counted",
+  "status": "passed",
+  "duration_ms": 7874,
+  "sources": [
+   "g2d-review-TC-G9-1-OK-rate-7909d-g-6-3-·-INVALID-not-counted-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2d-review-TC-G9-1-OK-rate-7909d-g-6-3-·-INVALID-not-counted-chromium/video-staff1/page@85d81284e5729e9e3b8310799ecf3a0e.webm",
+   "g2d-review-TC-G9-1-OK-rate-7909d-g-6-3-·-INVALID-not-counted-chromium/video-staff2/page@c7389d5c61c8bdfea4cc5f1ce450336a.webm"
+  ],
+  "source_seconds": 9.64,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G9-3",
+  "title": "TC-G9-3 OK rate follows the override (66.7 → 100.0)",
+  "status": "passed",
+  "duration_ms": 2332,
+  "sources": [
+   "g2d-review-TC-G9-3-OK-rate-200a4--the-override-66-7-→-100-0--chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 4.12,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G11-1",
+  "title": "TC-G11-1 CSV columns and numbers match report-row",
+  "status": "passed",
+  "duration_ms": 3956,
+  "sources": [
+   "g2d-review-TC-G11-1-CSV-columns-and-numbers-match-report-row-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 5.36,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G10-1",
+  "title": "TC-G10-1 59.9 → red",
+  "status": "passed",
+  "duration_ms": 29660,
+  "sources": [
+   "g2d-review-TC-G10-1-59-9-→-red-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2d-review-TC-G10-1-59-9-→-red-chromium/video-staff1/page@1a74819dc69a489cb3cc48ca692320f8.webm",
+   "g2d-review-TC-G10-1-59-9-→-red-chromium/video-staff2/page@acbc7f0093f854b56fefe57ae102b8e8.webm"
+  ],
+  "source_seconds": 31.44,
+  "speed": 1.62,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G10-2",
+  "title": "TC-G10-2 60.0 → not red",
+  "status": "passed",
+  "duration_ms": 1511,
+  "sources": [
+   "g2d-review-TC-G10-2-60-0-→-not-red-chromium/video.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 3.24,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-G10-3",
+  "title": "TC-G10-3 60.1 → not red",
+  "status": "passed",
+  "duration_ms": 4488,
+  "sources": [
+   "g2d-review-TC-G10-3-60-1-→-not-red-chromium/video.webm",
+   "g2d-review-TC-G10-3-60-1-→-not-red-chromium/video-staff1/page@30749d288b821c4f54bb0e81009e9622.webm"
+  ],
+  "extras_skipped": [],
+  "source_seconds": 12.36,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-LB-1",
+  "title": "TC-LB-1 30 items are spread over 2 upstreams",
+  "status": "passed",
+  "duration_ms": 9241,
+  "sources": [
+   "g2e-infra-TC-LB-1-30-items-are-spread-over-2-upstreams-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2e-infra-TC-LB-1-30-items-are-spread-over-2-upstreams-chromium/video-staff1/page@0aed96722478bdf709b80d358dcc19e2.webm"
+  ],
+  "source_seconds": 10.92,
+  "speed": 1.0,
+  "max_colors": 64
+ },
+ {
+  "tc": "TC-FO-1",
+  "title": "TC-FO-1 mock-ai-1 stopped: 20 items all final, no ERROR, within 60 s",
+  "status": "passed",
+  "duration_ms": 72428,
+  "sources": [
+   "g2e-infra-TC-FO-1-mock-ai--00f5d--final-no-ERROR-within-60-s-chromium/video.webm"
+  ],
+  "extras_skipped": [
+   "g2e-infra-TC-FO-1-mock-ai--00f5d--final-no-ERROR-within-60-s-chromium/video-staff1/page@bb5d25a861ab1eb6510edae78e956b65.webm"
+  ],
+  "source_seconds": 74.2,
+  "speed": 3.81,
+  "max_colors": 64
+ }
+]

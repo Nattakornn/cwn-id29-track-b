@@ -1,0 +1,471 @@
+{
+ "run_id": "supporttriage-d-20261220-003206",
+ "mode": "run",
+ "goal": "ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif",
+ "created": "2026-12-20T00:32:06+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "D01": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D01",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D01 (1 ใน 8 บล็อก): Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli\nรายละเอียดงาน: เปิดระบบโหมดจำลองตามเป้าหมายรวม · ใช้ playwright-cli (npx -y @playwright/cli@latest หรือ npm i -g @playwright/cli แล้ว playwright-cli open/goto/snapshot/click/fill/screenshot; ถ้าติดตั้งไม่ได้ให้ใช้ npx playwright และบันทึกเหตุผล) สำรวจเว็บจริงทีละ Charter · บันทึกสิ่งที่พบรวมถึงข้อสงสัยที่อาจเป็นบั๊ก เพื่อให้ D02 เขียน Test Case · ภาพหน้าจอเก็บใน test/evidence/exploration/ · ห้ามแก้ app/\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/EXPLORATION.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/CHARTERS.md มี Charter ≥ 4 ใบ (รูปแบบ Explore <พื้นที่> with <เครื่องมือ/ข้อมูล> to discover <ความเสี่ยง> · ระยะเวลา · บัญชีที่ใช้) ครอบคลุมอย่างน้อย: สิทธิ์และการมองเห็นตามบทบาท · การส่งงานและค่าขอบ/ขนาดไฟล์/คิว · ผลตรวจ แก้ผล และรายงาน CSV · telemetry/การกระจายงาน/ลองซ้ำ · test/EXPLORATION.md มีบันทึกการสำรวจของทุก Charter ที่เขียน 'ผลที่คาด' ก่อน 'ผลที่พบ' ทุกข้อ พร้อมคำสั่ง playwright-cli ที่ใช้จริง และภาพหน้าจอใน test/evidence/exploration/\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-20T00:32:09+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/supporttriage/test/CHARTERS.md` (4 charters) and `/workspace/plans/supporttriage/test/EXPLORATION.md`, and it meets the done criteria. Every item states the expected result before the actual one, the real playwright-cli commands are included (full log in `test/evidence/exploration/cli-log.txt`), and the 32 screenshots plus one CSV are in `test/evidence/exploration/`. I found one suspected bug, failover latency (S-01); everything else matched the spec.",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D01.md",
+   "ended": "2026-12-20T00:57:07+07:00",
+   "duration_s": 1497.9,
+   "review": null
+  },
+  "D02": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D02",
+    "depends_on": [
+     "D01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D02 (1 ใน 8 บล็อก): Test Plan ≥ 30 Test Case + Traceability + Exit Criteria\nรายละเอียดงาน: อ่าน test/CHARTERS.md · test/EXPLORATION.md · REQUIREMENTS.md · TEST-DATA.md · problem.md หัวข้อ 9 · README-final หัวข้อเว็บโหมดจำลองและหมวด V · เขียนให้ D05/D06 แปลงเป็น Playwright ได้ตรง ๆ (ระบุ data-testid · ข้อความทดสอบตาม TEST-DATA.md เช่น [[REFUND:75:120]] ตามด้วยข้อความ · บัญชีที่ใช้ · API ทดสอบที่ต้องเรียก) · แบ่งกลุ่ม Test Case เป็น กลุ่ม 1 (กติกา/ค่าขอบ/PRI/SSE = ข้อขั้นต่ำ) และ กลุ่ม 2 (ที่เหลือ) ให้ชัด\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/TEST-PLAN.md มี Test Case รหัส TC-… อย่างน้อย 34 ข้อ · มี Test Case ขั้นต่ำของ problem.md หัวข้อ 9 ครบทั้ง 18 ข้อด้วยรหัสเดิม (TC-R1-1..5 · TC-R2-1..3 · TC-R3-1..3 · TC-R4-1..4 · TC-PRI-1 · TC-PRI-2 · TC-SSE-1) · Test Case ที่ครอบคลุมสิ่งที่หมวด V ของ README-final ตรวจ (สิทธิ์ · ขนาดชุด/จำนวนบรรทัด · คิว 429 · ลำดับหยิบ data-seq · ลองซ้ำ · failover · SSE reply-draft · แก้ป้าย · รายงาน CSV · telemetry · build-stamp) · แต่ละข้อมี: รหัส · FR/BR ที่อ้าง · เงื่อนไขก่อน · ขั้นตอน · ข้อมูลทดสอบ · ผลที่คาดหวัง (ตรวจได้ด้วย data-testid) · ตาราง Traceability ที่ทุก FR และทุก BR ใน REQUIREMENTS.md มี Test Case ≥ 1 ข้อ · Exit Criteria เป็นเงื่อนไขตัวเลข ≥ 2 ข้อ (เช่น ผ่าน ≥ 95 % · ข้อขั้นต่ำผ่าน 100 % · ไม่มีบั๊กความรุนแรงสูงค้าง)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/EXPLORATION.md (ผลของ D01: Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T00:57:07+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ผมเขียน `/workspace/plans/supporttriage/test/TEST-PLAN.md` เสร็จแล้ว ผ่านเกณฑ์เสร็จครบทุกข้อ ตรวจด้วย grep แล้วได้ Test Case 67 ข้อ (เกณฑ์ ≥ 34) ไม่มีรหัสซ้ำ และมีข้อขั้นต่ำ 18 ข้อด้วยรหัสเดิมครบ ส่วนนี้ยังไม่ได้รันกับเว็บ D05/D06 จะเป็นคนรัน\n\n- **กลุ่ม 1 (20 ข้อ):** ข้อขั้นต่ำ 18 ข้อ บวก `TC-R4-5` และ `TC-PRI-3` จาก TEST-DATA.md\n- **กลุ่ม 2 (47 ข้อ):** ครอบคลุมทุกเรื่องที่หมวด V ตรวจ\n- **Traceability:** FR ครบ 18/18 และ BR ครบ 16/16 มีตาราง V1–V17 → Test Case ด้วย\n- **Exit Criteria:** มี 10 ข้อเป็นตัวเลข เช่น ข้อขั้นต่ำผ่าน 18/18 ทั้งหมดผ่าน ≥ 64 จาก 67 และบั๊กความรุนแรงสูงที่ค้างอยู่ = 0\n- แต่ละข้อระบุ data-testid ข้อความทดสอบ บัญชี และการเรียก `/api/test/*` ไว้ให้แปลงเป็น Playwright ได้ตรง ๆ",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D02.md",
+   "ended": "2026-12-20T01:04:18+07:00",
+   "duration_s": 431.3,
+   "review": null
+  },
+  "D03": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D03",
+    "depends_on": [
+     "D02"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 1500,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D03 (1 ใน 8 บล็อก): ตรวจไขว้ Test Plan โดย CLI อีกค่าย\nรายละเอียดงาน: อ่าน test/TEST-PLAN.md เทียบกับ problem.md หัวข้อ 9 · REQUIREMENTS.md · TEST-DATA.md · README-final หมวด V · ห้ามแก้ TEST-PLAN.md เอง (ให้ D04 แก้) · เขียนเป็นภาษาไทย\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/PLAN-REVIEW.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/PLAN-REVIEW.md บรรทัดแรก ๆ ระบุผู้ตรวจ = บัญชี cyolo1 · CLI codex (ต่างค่ายจากผู้เขียน Test Plan = claude) · ตารางข้อค้นพบ: รหัส · ความรุนแรง (สูง/กลาง/ต่ำ) · Test Case/หัวข้อที่เกี่ยว · ปัญหา · ข้อเสนอแก้ · คอลัมน์ 'ผลการแก้' เว้นว่างไว้ให้บล็อกถัดไปเติม · ตรวจอย่างน้อย: ข้อขั้นต่ำหัวข้อ 9 ครบไหม · FR/BR ใดไม่มี Test Case · ผลที่คาดหวังตรงกับ TEST-DATA.md/REQUIREMENTS.md ไหม · Exit Criteria เป็นตัวเลขไหม · Test Case ใดตรวจไม่ได้อัตโนมัติ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/TEST-PLAN.md (ผลของ D02: Test Plan ≥ 30 Test Case + Traceability + Exit Criteria)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D02"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-20T01:04:19+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/supporttriage/test/PLAN-REVIEW.md` แล้ว ผ่านเกณฑ์ D03 ครบทุกข้อ และเว้นช่องผลการแก้ให้ D04",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D03.md",
+   "ended": "2026-12-20T01:06:00+07:00",
+   "duration_s": 101.1,
+   "review": null
+  },
+  "D04": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "D04",
+    "depends_on": [
+     "D03"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D04 (1 ใน 8 บล็อก): แก้ Test Plan ตามข้อรุนแรงสูงของผู้ตรวจ\nรายละเอียดงาน: แก้ทั้ง test/TEST-PLAN.md และเติมคอลัมน์ผลการแก้ใน test/PLAN-REVIEW.md (ห้ามแก้ข้อค้นพบหรือชื่อผู้ตรวจของ D03)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/TEST-PLAN.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกข้อความรุนแรง 'สูง' ใน test/PLAN-REVIEW.md มีคอลัมน์ 'ผลการแก้' ระบุสิ่งที่แก้ใน TEST-PLAN.md (หรือเหตุผลที่ไม่แก้) · ข้อกลาง/ต่ำแก้ตามเหมาะสม · TEST-PLAN.md ยังมี ≥ 34 Test Case และข้อขั้นต่ำครบ · ท้าย TEST-PLAN.md มีหัวข้อ 'ประวัติการแก้' อ้างรหัสข้อค้นพบ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/PLAN-REVIEW.md (ผลของ D03: ตรวจไขว้ Test Plan โดย CLI อีกค่าย)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D03"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T01:06:00+07:00",
+   "account": "yolo2",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "แก้ครบทั้ง 11 ข้อค้นพบ (สูง 5 ข้อ กลาง 5 ข้อ ต่ำ 1 ข้อ) ใน `/workspace/plans/supporttriage/test/TEST-PLAN.md` และเติมคอลัมน์ \"ผลการแก้\" ครบทุกแถวใน `/workspace/plans/supporttriage/test/PLAN-REVIEW.md` ส่วนข้อค้นพบและชื่อผู้ตรวจของ D03 ไม่ได้แก้ ท้าย TEST-PLAN.md มีหัวข้อ §9 \"ประวัติการแก้\" อ้างรหัส D03-01 ถึง D03-11\n\nผ่านเกณฑ์เสร็จ นับ Test Case ได้ 67 ข้อ ข้อขั้นต่ำ 18 ข้อยังครบ ยอด FR/BR ใน §5.1 กับ E1–E10 ไม่เปลี่ยน ไม่ได้รัน Playwright เพราะเป็นการแก้เอกสาร",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D04.md",
+   "ended": "2026-12-20T01:07:19+07:00",
+   "duration_s": 78.6,
+   "review": null
+  },
+  "D05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "D05",
+    "depends_on": [
+     "D04"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D05 (1 ใน 8 บล็อก): Playwright: โครงโปรเจกต์ + กลุ่ม 1 (ข้อขั้นต่ำ) รันผ่าน\nรายละเอียดงาน: ติดตั้งด้วย cd test/e2e && npm i && npx playwright install --with-deps chromium · ทำงานกับเว็บผ่าน UI (data-testid) เป็นหลัก ใช้ /api/test/* เฉพาะเตรียมสถานะ · ข้อที่ไม่ผ่านห้ามแก้ให้ผ่านโดยเปลี่ยนผลที่คาดหวัง ให้บันทึกไว้ใน test/evidence/run/notes-group1.md ว่าน่าจะเป็น เว็บผิด/แผนผิด/สคริปต์ผิด เพราะอะไร\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/e2e/playwright.config.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): test/e2e/ มี package.json (@playwright/test) · playwright.config.ts (baseURL จาก env BASE_URL ค่าปริยาย http://127.0.0.1:3431 · workers 1 · video: 'on' ขนาด 960x540 · reporter list + json ไปที่ test/evidence/run/results.json) · helpers (login ตามบทบาท · reset ผ่าน /api/test/reset · สร้างข้อความทดสอบตาม TEST-DATA.md · รอผลจนสถานะสิ้นสุด) · spec ของ Test Case กลุ่ม 1 ทุกข้อ (ชื่อ test ขึ้นต้นด้วยรหัส TC เช่น 'TC-R1-1 …' 1 test ต่อ 1 รหัส) · รัน npx playwright test กับระบบโหมดจำลองแล้วบันทึกผลจริงใน test/evidence/run/ · เขียน test/e2e/README.md วิธีรัน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/TEST-PLAN.md (ผลของ D04: แก้ Test Plan ตามข้อรุนแรงสูงของผู้ตรวจ)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D04"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T08:00:40+07:00",
+   "value": "I wrote the Playwright setup and group-1 tests and ran them for real against the mock system (BUG_MODE=0): **19 of 20 pass, including all 18 minimum cases**. The one failure is TC-R4-5, an extra case. I classified it as **แผนผิด** (plan error) and didn't change its expected result.\n\n- **Files:** `test/e2e/package.json`, `test/e2e/playwright.config.ts`, `test/e2e/helpers/*.ts`, `test/e2e/tests/g1-rules.spec.ts` (20 tests, one per TC id), `test/e2e/README.md`, and in `test/evidence/run/`: `results.json`, `results-group1.json`, `run-group1.log`, `notes-group1.md`. There is a 960×540 video for all 20 tests in `test/e2e/test-results/`.\n- **Done criteria:** all met, except that group 1 is 19/20 rather than all passing.\n- **TC-R4-5:** the status is INVALID and the site counts L = 4 correctly. What fails is the plan's extra check that `result-message` reads `help`. The site stores the text as typed (`\"   help   \"`), and no document requires it to be trimmed. Two separate runs gave the same result.",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D05.md",
+   "ended": "2026-12-20T08:10:31+07:00",
+   "duration_s": 591.4,
+   "review": null,
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "xhigh"
+  },
+  "D06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "D06",
+    "depends_on": [
+     "D05"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D06 (1 ใน 8 บล็อก): Playwright: กลุ่ม 2 (Test Case ที่เหลือทั้งหมด) + รันทั้งชุด\nรายละเอียดงาน: ใช้โครงและ helper ของ D05 (แก้ได้เฉพาะจุดเชื่อม) · Test Case ที่ต้องหยุด service (failover) ใช้ docker compose -p supporttriage stop mock-ai-1 แล้ว start คืน (ดูชื่อ service ใน docker-compose.yml) · บันทึกข้อสังเกตของข้อที่ไม่ผ่านใน test/evidence/run/notes-group2.md\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/evidence/run/results.json (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): มี spec ครบทุกรหัส TC ใน test/TEST-PLAN.md (นับรหัสใน TEST-PLAN.md เทียบกับชื่อ test ได้ 1:1 และเขียนผลการเทียบใน test/evidence/run/coverage.txt) · รันทั้งชุดครั้งเดียวกับระบบโหมดจำลอง BUG_MODE=0 ที่เปิดใหม่ (down -v แล้ว up) · test/evidence/run/results.json เป็นผลรันจริงของทั้งชุด · วิดีโอของทุก test อยู่ใน test/e2e/test-results/\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/e2e/playwright.config.ts (ผลของ D05: Playwright: โครงโปรเจกต์ + กลุ่ม 1 (ข้อขั้นต่ำ) รันผ่าน)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D05"
+   ],
+   "planned": "yolo2",
+   "error": "",
+   "ended": "2026-12-20T08:43:30+07:00",
+   "value": "I ran the full suite once against a freshly restarted system (`down -v` then `up --build`, BUG_MODE=0). 66 of 67 pass, including all 47 group-2 cases. The only failure is TC-R4-5 from group 1. It's the same plan error D05 already classified: the status is INVALID as expected, but the site stores the message untrimmed.\n\n- **Files written:**\n  - `test/e2e/tests/g2a-auth.spec.ts` through `g2e-infra.spec.ts`\n  - `test/e2e/helpers/group2.ts`\n  - `test/e2e/scripts/coverage.cjs`\n  - In `test/evidence/run/`: `results.json`, `coverage.txt`, `notes-group2.md`, `run-full.log`, and a copy `results-full-bugmode0.json`\n\n  I also added group-2 entries to `README.md` and `package.json`, and one export line to `helpers/index.ts`.\n- **Done criteria:** all met. The 67 TC ids in TEST-PLAN.md match the 67 test names one-to-one. All 67 tests have a video in `test/e2e/test-results/`. Mock-ai-1 was started again after the failover test and the system is healthy.",
+   "started": "2026-12-20T08:10:32+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D06.md",
+   "duration_s": 1978.0,
+   "review": null
+  },
+  "D07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D07",
+    "depends_on": [
+     "D06"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D07 (1 ใน 8 บล็อก): GIF ทุก Test Case + TEST-REPORT.md\nรายละเอียดงาน: แปลงวิดีโอด้วย ffmpeg -i video.webm -vf \"fps=10,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none\" (ถ้าเกิน 20 วินาทีให้ตัดช่วงที่สำคัญหรือเร่งด้วย setpts และระบุใน TEST-REPORT) · ถ้าเกิน 3 MB ลด max_colors/fps\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/TEST-REPORT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): evidence/gif/TC-<รหัส>.gif ครบทุก Test Case (รวม TC-SSE-1.gif ที่เห็น reply-draft ยาวขึ้นระหว่างสตรีม) (10 fps · กว้าง 960 · ≤ 3 MB · ≤ 20 วินาที ตรวจด้วย ffprobe แล้วเขียนตารางขนาด/ความยาวใน test/evidence/run/gif-check.txt) · test/TEST-REPORT.md: สรุปจำนวนผ่าน/ไม่ผ่าน · ตารางรายข้อทุก TC (รหัส · ผล · เวลา · ลิงก์ GIF) ตรงกับ results.json · ทุกข้อที่ไม่ผ่านจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมเหตุผล หรือระบุว่าผ่านทุกข้อ · เทียบกับ Exit Criteria ใน TEST-PLAN.md เป็นตัวเลข\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/evidence/run/results.json (ผลของ D06: Playwright: กลุ่ม 2 (Test Case ที่เหลือทั้งหมด) + รันทั้งชุด)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D06"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-20T08:47:50+07:00",
+   "value": "I made all 67 GIFs and wrote `test/TEST-REPORT.md`, and everything meets the done criteria. The test run itself is 66 passed and 1 failed: TC-R4-5, classified as a plan error. Because of that, the plan's Exit Criteria are 9 of 10 met, with E2 (group 1 must be 20/20) still open.\n\n- **GIFs:** 67 files in `/workspace/plans/supporttriage/evidence/gif/TC-*.gif`. ffprobe confirms every one is 10 fps, 960 px wide, ≤ 3 MB (largest 2.78 MB) and ≤ 20 s (longest 19.5 s). The size/length table is in `test/evidence/run/gif-check.txt`. Six videos over 20 s were sped up with setpts, and the report lists them. `TC-SSE-1.gif` shows reply-draft growing from 0 to 120 characters while the item is PROCESSING.\n- **Report:** `/workspace/plans/supporttriage/test/TEST-REPORT.md` has the pass/fail summary, a row for every TC (code, result, time, GIF link) matching `results.json`, the cause of the one failure, and Exit Criteria E1–E10 as numbers.\n- **Other new files:** `test/evidence/run/gif-plan.json`, `test/evidence/run/TC-SSE-1-gif-frames.png` and the conversion script `test/e2e/scripts/make-gifs.py`.",
+   "started": "2026-12-20T08:43:30+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D07.md",
+   "duration_s": 259.5,
+   "review": null
+  },
+  "D08": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "D08",
+    "depends_on": [
+     "D07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/supporttriage",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ระยะ D · Verification (โหมดจำลอง) ของ SupportTriage (ข้อ 5 · แทร็ก B · เลขผู้สอบ 29 · STUDENT_TAG=hw-29b-axq9g1) · โฟลเดอร์ฐาน /workspace/plans/supporttriage มี app/ (เว็บ Next.js + PostgreSQL + Dispatcher + SSE + nginx + mock-ai-0/1) · ผลงานทั้งหมดอยู่ใต้ /workspace/plans/supporttriage/test/ และ /workspace/plans/supporttriage/evidence/gif/ · เปิดระบบโหมดจำลอง: cd /workspace/plans/supporttriage/app && (test -f .env || cp .env.example .env) && WEB_PORT=3431 docker compose -p supporttriage up -d --build แล้วรอ http://127.0.0.1:3431/api/health ได้ {\"status\":\"ok\"} · บัญชี staff1 · staff2 · reviewer1 · admin1 รหัส Hw-test-pass · API ทดสอบ /api/test/* ใช้ header ตาม TEST_KEY=hw-test-key (ENABLE_TEST_API=1) · เอกสาร: /workspace/supporttriage/ref/README-final.md (หัวข้อ ระยะ D, เว็บโหมดจำลอง 1–5, data-testid, หมวด V) · /workspace/supporttriage/ref/problem.md (หัวข้อ 9 = Test Case ขั้นต่ำ 18 ข้อ) · /workspace/supporttriage/ref/docs/{USER-STORIES,REQUIREMENTS,DESIGN,TEST-DATA}.md · ห้ามค้นหาหรือเปิด BUGS-SECRET.md จนกว่าบล็อก D08 จะรันชุดทดสอบเสร็จ · ห้ามแก้โค้ดเว็บใน app/ (ถ้าเจอบั๊กให้บันทึก ไม่แก้) · ห้ามใส่ความลับจริงในไฟล์ใด · GIF ของ Test Case: GIF 10 fps กว้าง 960 px ไม่เกิน 3 MB และยาวไม่เกิน 20 วินาที ชื่อ evidence/gif/TC-<รหัส>.gif\nคุณรับผิดชอบบล็อก D08 (1 ใน 8 บล็อก): BUG-HUNT: รันทั้งชุดกับ BUG_MODE=1\nรายละเอียดงาน: ห้ามแก้ spec หรือผลรันหลังเปิด BUGS-SECRET.md · ห้ามคัดลอกเนื้อหา BUGS-SECRET.md ทั้งไฟล์ลงใน test/ (อ้างเฉพาะรหัสบั๊กและสรุปสั้น)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/test/BUG-HUNT.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage)\nเกณฑ์เสร็จ (ต้องตรวจได้): เปิดระบบใหม่ด้วย BUG_MODE=1 (down -v แล้ว BUG_MODE=1 WEB_PORT=3431 docker compose -p supporttriage up -d --build) · รันชุด Playwright เดิมทั้งชุดโดยไม่แก้ spec · เก็บผลใน test/evidence/bughunt/ (results.json · รายการ TC ที่ผลต่างจากรอบ BUG_MODE=0 · log) · หลังรันเสร็จจึงเปิด /workspace/plans/supporttriage/secret/BUGS-SECRET.md เพื่อเทียบ · test/BUG-HUNT.md ระบุว่าจับได้กี่ข้อจาก 3 พร้อมรหัส Test Case ที่จับได้แต่ละข้อ (ตรงกับ test/evidence/bughunt/) · ข้อที่จับไม่ได้มีสาเหตุและ Test Case ที่ควรเพิ่ม · จบแล้วคืนระบบเป็น BUG_MODE=0\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/supporttriage/test/TEST-REPORT.md (ผลของ D07: GIF ทุก Test Case + TEST-REPORT.md)\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุใต้ /workspace/plans/supporttriage/test และ /workspace/plans/supporttriage/evidence (ไม่จำกัดแค่ไฟล์ผลหลัก) · ห้ามแก้ไฟล์ใน app/ · ห้ามลบหรือเขียนทับงานของบล็อกอื่นทั้งไฟล์ ยกเว้นที่เกณฑ์เสร็จสั่งให้แก้\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "D07"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-20T08:57:44+07:00",
+   "value": "เขียน `test/BUG-HUNT.md` และ `test/evidence/bughunt/` แล้ว ผ่านเกณฑ์ D08 จับได้ครบ 3/3 บั๊ก และคืน `BUG_MODE=0` แล้ว",
+   "started": "2026-12-20T08:47:50+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "out": "/workspace/.agent-team/supporttriage-d-20261220-003206/out/D08.md",
+   "duration_s": 594.3,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 7.8s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-20T08:00:21+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 300,
+     "resets": "2026-12-20 13:00"
+    },
+    "secondary": {
+     "used_percent": 0.0,
+     "window_minutes": 10080,
+     "resets": "2026-12-27 08:00"
+    },
+    "session_pct": 0,
+    "week_pct": 0,
+    "plan": "plus"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 5.2s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T08:00:35+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "",
+    "week_pct": 17,
+    "week_resets": "Dec 25, 12pm (Asia/Bangkok)"
+   },
+   "stop_reason": null,
+   "unusable": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-20T08:00:37+07:00",
+    "source": "/usage",
+    "session_pct": 5,
+    "session_resets": "Dec 20, 1pm (Asia/Bangkok)",
+    "week_pct": 14,
+    "week_resets": "Dec 26, 8pm (Asia/Bangkok)"
+   },
+   "stop_reason": null,
+   "unusable": null
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "D04",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 92% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:04:18+07:00"
+  },
+  {
+   "node": "D05",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 92% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:04:18+07:00"
+  },
+  {
+   "node": "D07",
+   "from": "yolo1",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 92% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:04:18+07:00"
+  },
+  {
+   "node": "D05",
+   "from": "yolo2",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 87% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:07:19+07:00"
+  },
+  {
+   "node": "D06",
+   "from": "yolo2",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 87% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:07:19+07:00"
+  },
+  {
+   "node": "D07",
+   "from": "yolo2",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 87% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:07:19+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo1",
+   "reason": "โควตา 92% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:04:18+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "D04",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 92% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-20T01:04:18+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "D05",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 92% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-20T01:04:18+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "D07",
+   "to": "yolo2",
+   "reason": "บัญชี yolo1 หยุดรับงาน: โควตา 92% ≥ เกณฑ์ 80%",
+   "from": "yolo1",
+   "ts": "2026-12-20T01:04:18+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "account": "yolo2",
+   "reason": "โควตา 87% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T01:07:19+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "D05",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 87% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-20T01:07:19+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "D06",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 87% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-20T01:07:19+07:00",
+   "event": "worker_switch"
+  },
+  {
+   "node": "D07",
+   "to": null,
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 87% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-20T01:07:19+07:00",
+   "event": "worker_switch"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

@@ -1,0 +1,4 @@
+
+  ✓  1 [chromium] › tests/g1-rules.spec.ts:95:3 › TC-R4-5 R4 length counted after trim ("   help   ") → INVALID @group1 (4.0s)
+
+  1 passed (4.8s)

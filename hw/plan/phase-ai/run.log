@@ -1,0 +1,25 @@
+▶ run supporttriage-ai-20261219-214436 · run directory /workspace/.agent-team/supporttriage-ai-20261219-214436
+· บัญชีที่อนุญาต: yolo1, yolo2, cyolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: yolo1=พร้อม@21:44:17, yolo2=พร้อม@21:44:17, cyolo1=พร้อม@21:44:20
+· แผน: F2→cyolo1, F3→yolo2, F4→cyolo1
+▶ F2 → cyolo1 (gpt-6.3-astra/high)
+▶ F4 → cyolo1 (gpt-6.3-astra/medium)
+▶ F3 → yolo2 (opus/high)
+✔ F4 ← cyolo1 287.9s in=715403 out=10409 
+✔ F2 ← cyolo1 369.1s in=1561600 out=12212 
+✔ F3 ← yolo2 474.2s in=58 out=49908 
+
+## สรุป run supporttriage-ai-20261219-214436
+run directory: /workspace/.agent-team/supporttriage-ai-20261219-214436
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| F2 | cyolo1 | gpt-6.3-astra/high | 369.1 | 1561600 | 12212 | ok |
+| F3 | yolo2 | opus/high | 474.3 | 58 | 49908 | ok |
+| F4 | cyolo1 | gpt-6.3-astra/medium | 287.9 | 715403 | 10409 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | session 1% · week 16% (ข้อมูล 2026-12-19 08:00) |
+| yolo2 | session 31% · week 4% (ข้อมูล 2026-12-19 21:52) |

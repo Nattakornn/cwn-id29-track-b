@@ -1,0 +1,236 @@
+- generic [ref=f11e1]:
+  - banner [ref=f11e2]:
+    - link "SupportTriage SupportTriage" [ref=f11e3] [cursor=pointer]:
+      - /url: /
+      - img "SupportTriage" [ref=f11e4]
+      - generic [ref=f11e5]: SupportTriage
+    - navigation [ref=f11e31]:
+      - link "ผลการจัดหมวด" [ref=f11e32] [cursor=pointer]:
+        - /url: ""
+      - link "รายงานรายวัน" [ref=f11e33] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f11e6]:
+      - generic [ref=f11e34]: reviewer1
+      - button "ออกจากระบบ" [ref=f11e35] [cursor=pointer]
+  - main [ref=f11e8]:
+    - generic [ref=f11e9]:
+      - heading "ผลการจัดหมวด · ทุกทีม" [level=1] [ref=f11e10]
+      - paragraph [ref=f11e11]: ทั้งหมด 10 รายการ · อัปเดตทุก 2 วินาที
+      - table [ref=f11e12]:
+        - rowgroup [ref=f11e13]:
+          - row [ref=f11e14]:
+            - columnheader "#" [ref=f11e15]
+            - columnheader "ทีม" [ref=f11e16]
+            - columnheader "ลำดับ" [ref=f11e17]
+            - columnheader "ข้อความ" [ref=f11e18]
+            - columnheader "หมวด" [ref=f11e19]
+            - columnheader "เจตนา" [ref=f11e20]
+            - columnheader "ความมั่นใจ" [ref=f11e21]
+            - columnheader "สถานะ" [ref=f11e22]
+            - columnheader "ป้ายเดิม" [ref=f11e23]
+            - columnheader "seq" [ref=f11e24]
+            - columnheader "ครั้ง" [ref=f11e25]
+            - columnheader "upstream" [ref=f11e26]
+            - columnheader "แก้ป้าย" [ref=f11e27]
+        - rowgroup [ref=f11e36]:
+          - row [ref=f11e37] [cursor=pointer]:
+            - cell [ref=f11e38]:
+              - link "460" [ref=f11e39]:
+                - /url: /results/460
+            - cell "U1" [ref=f11e40]
+            - cell "5" [ref=f11e41]
+            - cell "u1 poison item" [ref=f11e42]
+            - cell "—" [ref=f11e43]
+            - cell "—" [ref=f11e44]
+            - cell "—" [ref=f11e45]
+            - cell "ERROR · ผิดพลาด" [ref=f11e46]:
+              - generic "ERROR" [ref=f11e47]: ERROR · ผิดพลาด
+            - cell "—" [ref=f11e48]
+            - cell "10" [ref=f11e49]
+            - cell "3" [ref=f11e50]
+            - cell "172.19.0.3:8001" [ref=f11e51]
+            - cell [ref=f11e52]:
+              - button "แก้ป้าย" [ref=f11e53]
+          - row [ref=f11e54] [cursor=pointer]:
+            - cell [ref=f11e55]:
+              - link "459" [ref=f11e56]:
+                - /url: /results/459
+            - cell "U1" [ref=f11e57]
+            - cell "4" [ref=f11e58]
+            - cell "hi" [ref=f11e59]
+            - cell "ORDER" [ref=f11e60]
+            - cell "cancel_order" [ref=f11e61]
+            - cell "90" [ref=f11e62]
+            - cell "INVALID · ใช้ไม่ได้" [ref=f11e63]:
+              - generic "INVALID" [ref=f11e64]: INVALID · ใช้ไม่ได้
+            - cell "—" [ref=f11e65]
+            - cell "9" [ref=f11e66]
+            - cell "1" [ref=f11e67]
+            - cell "172.19.0.3:8001" [ref=f11e68]
+            - cell [ref=f11e69]:
+              - button "แก้ป้าย" [ref=f11e70]
+          - row [ref=f11e71] [cursor=pointer]:
+            - cell [ref=f11e72]:
+              - link "458" [ref=f11e73]:
+                - /url: /results/458
+            - cell "U1" [ref=f11e74]
+            - cell "3" [ref=f11e75]
+            - cell "[[ORDER:50:120]] u1 warn" [ref=f11e76]
+            - cell "ORDER" [ref=f11e77]
+            - cell "cancel_order" [ref=f11e78]
+            - cell "50" [ref=f11e79]
+            - cell "WARN · เตือน" [ref=f11e80]:
+              - generic "WARN" [ref=f11e81]: WARN · เตือน
+            - cell "—" [ref=f11e82]
+            - cell "8" [ref=f11e83]
+            - cell "1" [ref=f11e84]
+            - cell "172.19.0.4:8002" [ref=f11e85]
+            - cell [ref=f11e86]:
+              - button "แก้ป้าย" [active] [ref=f11e87]
+          - row [ref=f11e88] [cursor=pointer]:
+            - cell [ref=f11e89]:
+              - link "457" [ref=f11e90]:
+                - /url: /results/457
+            - cell "U1" [ref=f11e91]
+            - cell "2" [ref=f11e92]
+            - cell "u1 ok two" [ref=f11e93]
+            - cell "ORDER" [ref=f11e94]
+            - cell "cancel_order" [ref=f11e95]
+            - cell "90" [ref=f11e96]
+            - cell "OK · ปกติ" [ref=f11e97]:
+              - generic "OK" [ref=f11e98]: OK · ปกติ
+            - cell "—" [ref=f11e99]
+            - cell "7" [ref=f11e100]
+            - cell "1" [ref=f11e101]
+            - cell "172.19.0.4:8002" [ref=f11e102]
+            - cell [ref=f11e103]:
+              - button "แก้ป้าย" [ref=f11e104]
+          - row [ref=f11e105] [cursor=pointer]:
+            - cell [ref=f11e106]:
+              - link "456" [ref=f11e107]:
+                - /url: /results/456
+            - cell "U1" [ref=f11e108]
+            - cell "1" [ref=f11e109]
+            - cell "u1 ok one" [ref=f11e110]
+            - cell "ORDER" [ref=f11e111]
+            - cell "cancel_order" [ref=f11e112]
+            - cell "90" [ref=f11e113]
+            - cell "OK · ปกติ" [ref=f11e114]:
+              - generic "OK" [ref=f11e115]: OK · ปกติ
+            - cell "—" [ref=f11e116]
+            - cell "6" [ref=f11e117]
+            - cell "1" [ref=f11e118]
+            - cell "172.19.0.3:8001" [ref=f11e119]
+            - cell [ref=f11e120]:
+              - button "แก้ป้าย" [ref=f11e121]
+          - row [ref=f11e122] [cursor=pointer]:
+            - cell [ref=f11e123]:
+              - link "455" [ref=f11e124]:
+                - /url: /results/455
+            - cell "U2" [ref=f11e125]
+            - cell "5" [ref=f11e126]
+            - cell "[[REFUND:90:120]] u2 alert" [ref=f11e127]
+            - cell "REFUND" [ref=f11e128]
+            - cell "check_refund_policy" [ref=f11e129]
+            - cell "90" [ref=f11e130]
+            - cell "ALERT · แจ้งเตือนด่วน" [ref=f11e131]:
+              - generic "ALERT" [ref=f11e132]: ALERT · แจ้งเตือนด่วน
+            - cell "—" [ref=f11e133]
+            - cell "5" [ref=f11e134]
+            - cell "1" [ref=f11e135]
+            - cell "172.19.0.4:8002" [ref=f11e136]
+            - cell [ref=f11e137]:
+              - button "แก้ป้าย" [ref=f11e138]
+          - row [ref=f11e139] [cursor=pointer]:
+            - cell [ref=f11e140]:
+              - link "454" [ref=f11e141]:
+                - /url: /results/454
+            - cell "U2" [ref=f11e142]
+            - cell "4" [ref=f11e143]
+            - cell "[[ORDER:50:120]] u2 warn" [ref=f11e144]
+            - cell "ORDER" [ref=f11e145]
+            - cell "cancel_order" [ref=f11e146]
+            - cell "50" [ref=f11e147]
+            - cell "WARN · เตือน" [ref=f11e148]:
+              - generic "WARN" [ref=f11e149]: WARN · เตือน
+            - cell "—" [ref=f11e150]
+            - cell "4" [ref=f11e151]
+            - cell "1" [ref=f11e152]
+            - cell "172.19.0.4:8002" [ref=f11e153]
+            - cell [ref=f11e154]:
+              - button "แก้ป้าย" [ref=f11e155]
+          - row [ref=f11e156] [cursor=pointer]:
+            - cell [ref=f11e157]:
+              - link "453" [ref=f11e158]:
+                - /url: /results/453
+            - cell "U2" [ref=f11e159]
+            - cell "3" [ref=f11e160]
+            - cell "u2 ok three" [ref=f11e161]
+            - cell "ORDER" [ref=f11e162]
+            - cell "cancel_order" [ref=f11e163]
+            - cell "90" [ref=f11e164]
+            - cell "OK · ปกติ" [ref=f11e165]:
+              - generic "OK" [ref=f11e166]: OK · ปกติ
+            - cell "—" [ref=f11e167]
+            - cell "3" [ref=f11e168]
+            - cell "1" [ref=f11e169]
+            - cell "172.19.0.3:8001" [ref=f11e170]
+            - cell [ref=f11e171]:
+              - button "แก้ป้าย" [ref=f11e172]
+          - row [ref=f11e173] [cursor=pointer]:
+            - cell [ref=f11e174]:
+              - link "452" [ref=f11e175]:
+                - /url: /results/452
+            - cell "U2" [ref=f11e176]
+            - cell "2" [ref=f11e177]
+            - cell "u2 ok two" [ref=f11e178]
+            - cell "ORDER" [ref=f11e179]
+            - cell "cancel_order" [ref=f11e180]
+            - cell "90" [ref=f11e181]
+            - cell "OK · ปกติ" [ref=f11e182]:
+              - generic "OK" [ref=f11e183]: OK · ปกติ
+            - cell "—" [ref=f11e184]
+            - cell "2" [ref=f11e185]
+            - cell "1" [ref=f11e186]
+            - cell "172.19.0.3:8001" [ref=f11e187]
+            - cell [ref=f11e188]:
+              - button "แก้ป้าย" [ref=f11e189]
+          - row [ref=f11e190] [cursor=pointer]:
+            - cell [ref=f11e191]:
+              - link "451" [ref=f11e192]:
+                - /url: /results/451
+            - cell "U2" [ref=f11e193]
+            - cell "1" [ref=f11e194]
+            - cell "u2 ok one" [ref=f11e195]
+            - cell "ORDER" [ref=f11e196]
+            - cell "cancel_order" [ref=f11e197]
+            - cell "90" [ref=f11e198]
+            - cell "OK · ปกติ" [ref=f11e199]:
+              - generic "OK" [ref=f11e200]: OK · ปกติ
+            - cell "—" [ref=f11e201]
+            - cell "1" [ref=f11e202]
+            - cell "1" [ref=f11e203]
+            - cell "172.19.0.4:8002" [ref=f11e204]
+            - cell [ref=f11e205]:
+              - button "แก้ป้าย" [ref=f11e206]
+      - 'dialog "แก้ป้ายรายการ #458" [ref=f11e208]':
+        - 'heading "แก้ป้ายรายการ #458" [level=2] [ref=f11e209]'
+        - paragraph [ref=f11e210]: ป้ายปัจจุบัน WARN · ป้ายเดิมของระบบ WARN
+        - generic [ref=f11e211]:
+          - generic [ref=f11e212]: ป้ายใหม่
+          - combobox "ป้ายใหม่" [ref=f11e213]:
+            - option "OK · ปกติ"
+            - option "WARN · เตือน" [selected]
+            - option "ALERT · แจ้งเตือนด่วน"
+            - option "INVALID · ใช้ไม่ได้"
+            - option "ERROR · ผิดพลาด"
+          - generic [ref=f11e214]: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+          - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f11e215]
+          - generic [ref=f11e216]:
+            - button "บันทึก" [ref=f11e217] [cursor=pointer]
+            - button "ยกเลิก" [ref=f11e218] [cursor=pointer]
+  - contentinfo [ref=f11e28]:
+    - text: hw-29b-axq9g1 · mock · nogit ·
+    - time [ref=f11e29]: 2026-12-19 17:43:15 UTC
+    - text: · nonce axq9g1jdl41z
+  - alert [ref=f11e30]

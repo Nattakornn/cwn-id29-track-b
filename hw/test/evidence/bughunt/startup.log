@@ -1,0 +1,162 @@
+2026-12-20T01:48:22+00:00
+WEB_PORT=3431 docker compose -p supporttriage down -v
+ Container supporttriage-web-1 Stopping 
+ Container supporttriage-web-1 Stopped 
+ Container supporttriage-web-1 Removing 
+ Container supporttriage-web-1 Removed 
+ Container supporttriage-db-1 Stopping 
+ Container supporttriage-nginx-1 Stopping 
+ Container supporttriage-db-1 Stopped 
+ Container supporttriage-db-1 Removing 
+ Container supporttriage-db-1 Removed 
+ Container supporttriage-nginx-1 Stopped 
+ Container supporttriage-nginx-1 Removing 
+ Container supporttriage-nginx-1 Removed 
+ Container supporttriage-mock-ai-1-1 Stopping 
+ Container supporttriage-mock-ai-0-1 Stopping 
+ Container supporttriage-mock-ai-1-1 Stopped 
+ Container supporttriage-mock-ai-1-1 Removing 
+ Container supporttriage-mock-ai-1-1 Removed 
+ Container supporttriage-mock-ai-0-1 Stopped 
+ Container supporttriage-mock-ai-0-1 Removing 
+ Container supporttriage-mock-ai-0-1 Removed 
+ Volume supporttriage_pgdata Removing 
+ Network supporttriage_default Removing 
+ Volume supporttriage_pgdata Removed 
+ Network supporttriage_default Removed 
+BUG_MODE=1 WEB_PORT=3431 docker compose -p supporttriage up -d --build
+ Image supporttriage-web Building 
+ Image supporttriage-mock-ai-0 Building 
+ Image supporttriage-mock-ai-1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.47kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 293B done
+#2 DONE 0.0s
+
+#3 [mock-ai-0 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 130B done
+#3 DONE 0.0s
+
+#4 [mock-ai-0 internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 0.0s
+
+#5 [mock-ai-1 internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [web internal] load .dockerignore
+#6 transferring context: 59B done
+#6 DONE 0.0s
+
+#7 [mock-ai-0 internal] load build context
+#7 transferring context: 5.63kB done
+#7 DONE 0.0s
+
+#8 [mock-ai-1 1/3] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#8 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 done
+#8 DONE 0.0s
+
+#9 [mock-ai-0 3/3] COPY server.js .
+#9 CACHED
+
+#10 [web internal] load build context
+#10 transferring context: 301.23kB 0.0s done
+#10 DONE 0.0s
+
+#11 [web 3/6] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [web 2/3] WORKDIR /app
+#12 CACHED
+
+#13 [web 4/6] RUN npm ci --no-audit --no-fund
+#13 CACHED
+
+#14 [web 5/6] COPY . .
+#14 CACHED
+
+#15 [web 6/6] RUN npm run build
+#15 CACHED
+
+#16 [mock-ai-0] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:20a5542c2baf040b4673597df622f6721e1c88febb5e7fd6610b5869b36ee3ce done
+#16 exporting config sha256:3a20a4146bf4d98a2d4481e16b3d46ac5e324af72a33d4427b8cf9be2e6b3228 done
+#16 exporting attestation manifest sha256:eab3480d21eb46d2bd692d59a679bc7a517d50f642bcbc4e88a895eea76d3c53 done
+#16 exporting manifest list sha256:7e30ba5f874f35981ce35524f480ef845d6f64eb2bfb398f7a5b454e427e5a2f done
+#16 naming to docker.io/library/supporttriage-mock-ai-0:latest done
+#16 unpacking to docker.io/library/supporttriage-mock-ai-0:latest done
+#16 DONE 0.0s
+
+#17 [mock-ai-1] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:86a8faeee883c7ba6a2a8f6ad62a0586b914143707892aad921428663582bd34 done
+#17 exporting config sha256:d875a1c8532dd0a540d911b5ebcae4fb758b836846898e6d2d200aa1f633abf9 done
+#17 exporting attestation manifest sha256:da3e7994a833f78d421ac810cd3c54536878764e149903da7da20414c963c5ca done
+#17 exporting manifest list sha256:7f85c6918347814f92bd4c53133738a65c982c8607e244fdd49440ee3ee0db29 done
+#17 naming to docker.io/library/supporttriage-mock-ai-1:latest done
+#17 unpacking to docker.io/library/supporttriage-mock-ai-1:latest done
+#17 DONE 0.0s
+
+#18 [web] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:c9c309e671ea05e19225ad1026649be2fd5094a19d8f6f7c4938a736b73922db done
+#18 exporting config sha256:089263ce4f5a035799f658c4de324ea4786392d0542c6939056e3f40958eb233 done
+#18 exporting attestation manifest sha256:df592bec8ca6f8501ec548b61fa9aca3ac01749a0bed83973af1f89b231605ae done
+#18 exporting manifest list sha256:d1089ce84419539fe85e08a489ca0bbb424ec0fcbff8d74fdc5c513d72d2ebc8 done
+#18 naming to docker.io/library/supporttriage-web:latest done
+#18 unpacking to docker.io/library/supporttriage-web:latest done
+#18 DONE 0.0s
+
+#19 [mock-ai-0] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [mock-ai-1] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [web] resolving provenance for metadata file
+#21 DONE 0.0s
+ Image supporttriage-mock-ai-0 Built 
+ Image supporttriage-mock-ai-1 Built 
+ Image supporttriage-web Built 
+ Network supporttriage_default Creating 
+ Network supporttriage_default Creating 
+ Volume supporttriage_pgdata Creating 
+ Volume supporttriage_pgdata Creating 
+ Volume supporttriage_pgdata Created 
+ Volume supporttriage_pgdata Created 
+ Network supporttriage_default Created 
+ Network supporttriage_default Created 
+ Container supporttriage-db-1 Creating 
+ Container supporttriage-mock-ai-1-1 Creating 
+ Container supporttriage-mock-ai-0-1 Creating 
+ Container supporttriage-mock-ai-1-1 Created 
+ Container supporttriage-mock-ai-0-1 Created 
+ Container supporttriage-nginx-1 Creating 
+ Container supporttriage-db-1 Created 
+ Container supporttriage-nginx-1 Created 
+ Container supporttriage-web-1 Creating 
+ Container supporttriage-web-1 Created 
+ Container supporttriage-db-1 Starting 
+ Container supporttriage-mock-ai-0-1 Starting 
+ Container supporttriage-mock-ai-1-1 Starting 
+ Container supporttriage-db-1 Started 
+ Container supporttriage-db-1 Waiting 
+ Container supporttriage-mock-ai-0-1 Started 
+ Container supporttriage-mock-ai-1-1 Started 
+ Container supporttriage-nginx-1 Starting 
+ Container supporttriage-nginx-1 Started 
+ Container supporttriage-db-1 Healthy 
+ Container supporttriage-web-1 Starting 
+ Container supporttriage-web-1 Started 
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+BUG_MODE=1
+STUDENT_TAG=hw-29b-axq9g1
+MOCK_DELAY_MS=200
+AI_MODE=mock
+ENABLE_TEST_API=1
+2026-12-20T01:48:40+00:00

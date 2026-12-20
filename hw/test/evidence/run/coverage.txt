@@ -1,0 +1,82 @@
+# Coverage · TEST-PLAN.md ↔ Playwright tests (1 test per TC id)
+generated: 2026-12-20T01:41:52.883Z by test/e2e/scripts/coverage.cjs
+plan rule: grep -oE "^(\| |#### |### 3.2 )TC-[A-Z0-9-]+" test/TEST-PLAN.md | sort -u
+tests: npx playwright test --list (test/e2e/tests/*.spec.ts)
+
+TC ids in TEST-PLAN.md : 67
+tests in the suite     : 67
+distinct TC ids (tests): 67
+missing (plan, no test): 0
+extra (test, not plan) : 0
+duplicated ids         : 0
+RESULT                 : MATCH 1:1
+
+| TC id | in plan | spec file | test title |
+|---|---|---|---|
+| TC-API-1 | yes | g2a-auth.spec.ts | TC-API-1 health and the test API (reset · dispatcher · key required) |
+| TC-AUTH-1 | yes | g2a-auth.spec.ts | TC-AUTH-1 login works for all 4 accounts and a wrong password is refused |
+| TC-AUTH-2 | yes | g2a-auth.spec.ts | TC-AUTH-2 after logout pages that need a login are closed |
+| TC-BUG-1 | yes | g2a-auth.spec.ts | TC-BUG-1 BUG_MODE of this run · control case R1 74 → WARN |
+| TC-DISP-1 | yes | g2b-submit.spec.ts | TC-DISP-1 each item stores X-Request-Id and X-Upstream that match the NGINX log |
+| TC-FO-1 | yes | g2e-infra.spec.ts | TC-FO-1 mock-ai-1 stopped: 20 items all final, no ERROR, within 60 s |
+| TC-G1-1 | yes | g2b-submit.spec.ts | TC-G1-1 batches of 1 and 30 lines are accepted · 1 row per line |
+| TC-G1-2 | yes | g2b-submit.spec.ts | TC-G1-2 a batch of 31 lines is rejected as a whole |
+| TC-G1-3 | yes | g2b-submit.spec.ts | TC-G1-3 an empty textarea is rejected |
+| TC-G10-1 | yes | g2d-review.spec.ts | TC-G10-1 59.9 → red |
+| TC-G10-2 | yes | g2d-review.spec.ts | TC-G10-2 60.0 → not red |
+| TC-G10-3 | yes | g2d-review.spec.ts | TC-G10-3 60.1 → not red |
+| TC-G11-1 | yes | g2d-review.spec.ts | TC-G11-1 CSV columns and numbers match report-row |
+| TC-G12-1 | yes | g2a-auth.spec.ts | TC-G12-1 staff2 cannot see U1 items · reviewer1 sees every unit |
+| TC-G12-2 | yes | g2a-auth.spec.ts | TC-G12-2 admin1 cannot submit or override |
+| TC-G12-3 | yes | g2a-auth.spec.ts | TC-G12-3 staff1 cannot open /telemetry or /report · anonymous users go to /login |
+| TC-G12-4 | yes | g2a-auth.spec.ts | TC-G12-4 /telemetry shows no customer text or reply draft |
+| TC-G2-1 | yes | g2b-submit.spec.ts | TC-G2-1 messages of 499 and 500 characters are accepted |
+| TC-G2-2 | yes | g2b-submit.spec.ts | TC-G2-2 one 501-character line rejects the whole batch |
+| TC-G2-3 | yes | g2b-submit.spec.ts | TC-G2-3 the mock prefix is not counted in the 500 limit |
+| TC-G2-4 | yes | g2b-submit.spec.ts | TC-G2-4 length is counted in code points after trimming |
+| TC-G2-5 | yes | g2b-submit.spec.ts | TC-G2-5 an empty or blank line in the middle rejects the whole batch |
+| TC-G3-1 | yes | g2b-submit.spec.ts | TC-G3-1 urgent batches of 4 and 5 are accepted · data-urgent="true" |
+| TC-G3-2 | yes | g2b-submit.spec.ts | TC-G3-2 an urgent batch of 6 is rejected as a whole |
+| TC-G4-1 | yes | g2c-queue.spec.ts | TC-G4-1 at most 4 urgent in a row while normal items wait (4 : 1) |
+| TC-G4-2 | yes | g2c-queue.spec.ts | TC-G4-2 no normal item waiting → any number of urgent in a row |
+| TC-G5-1 | yes | g2c-queue.spec.ts | TC-G5-1 fail2 succeeds on attempt 3 · poison ends ERROR · others once |
+| TC-G5-2 | yes | g2c-queue.spec.ts | TC-G5-2 no 4th attempt · an ERROR message can be sent again |
+| TC-G6-1 | yes | g2c-queue.spec.ts | TC-G6-1 P + n = 199 and 200 → accepted |
+| TC-G6-2 | yes | g2c-queue.spec.ts | TC-G6-2 P + n = 201 → 429 + Retry-After: 60, whole batch rejected |
+| TC-G6-3 | yes | g2c-queue.spec.ts | TC-G6-3 P + n = 209 → Retry-After: 120 |
+| TC-G6-4 | yes | g2c-queue.spec.ts | TC-G6-4 queue full: urgent batch still accepted and not counted in P |
+| TC-G8-1 | yes | g2d-review.spec.ts | TC-G8-1 a 9-character reason is refused |
+| TC-G8-2 | yes | g2d-review.spec.ts | TC-G8-2 a 10-character reason is accepted · original label kept |
+| TC-G8-3 | yes | g2d-review.spec.ts | TC-G8-3 11-character and Thai reasons are accepted |
+| TC-G8-4 | yes | g2d-review.spec.ts | TC-G8-4 only the reviewer can override · unfinished rows cannot be overridden |
+| TC-G8-5 | yes | g2d-review.spec.ts | TC-G8-5 repeated overrides append history with user · time · reason |
+| TC-G9-1 | yes | g2d-review.spec.ts | TC-G9-1 OK rate 66.7 and half-up rounding 6.3 · INVALID not counted |
+| TC-G9-2 | yes | g2d-review.spec.ts | TC-G9-2 divisor 0 → NA · default date = today in Asia/Bangkok |
+| TC-G9-3 | yes | g2d-review.spec.ts | TC-G9-3 OK rate follows the override (66.7 → 100.0) |
+| TC-LB-1 | yes | g2e-infra.spec.ts | TC-LB-1 30 items are spread over 2 upstreams |
+| TC-MOCK-1 | yes | g2b-submit.spec.ts | TC-MOCK-1 category · intent · confidence · draft length follow the mock prefix (11 categories) |
+| TC-PRI-1 | yes | g1-rules.spec.ts | TC-PRI-1 G7 R1 ALERT + R3 WARN → ALERT |
+| TC-PRI-2 | yes | g1-rules.spec.ts | TC-PRI-2 G7 R4 INVALID + R1 ALERT → INVALID |
+| TC-PRI-3 | yes | g1-rules.spec.ts | TC-PRI-3 G7 R2 WARN + R3 WARN → WARN |
+| TC-R1-1 | yes | g1-rules.spec.ts | TC-R1-1 R1 money conf 74 below 75 → WARN |
+| TC-R1-2 | yes | g1-rules.spec.ts | TC-R1-2 R1 money conf 75 at line → ALERT |
+| TC-R1-3 | yes | g1-rules.spec.ts | TC-R1-3 R1 money conf 76 above line → ALERT |
+| TC-R1-4 | yes | g1-rules.spec.ts | TC-R1-4 R1 money category CANCEL 75 → ALERT |
+| TC-R1-5 | yes | g1-rules.spec.ts | TC-R1-5 R1 money category PAYMENT 75 → ALERT |
+| TC-R2-1 | yes | g1-rules.spec.ts | TC-R2-1 R2 other category conf 59 below 60 → WARN |
+| TC-R2-2 | yes | g1-rules.spec.ts | TC-R2-2 R2 other category conf 60 at line → OK |
+| TC-R2-3 | yes | g1-rules.spec.ts | TC-R2-3 R2 other category conf 61 above line → OK |
+| TC-R3-1 | yes | g1-rules.spec.ts | TC-R3-1 R3 reply draft 19 chars below 20 → WARN |
+| TC-R3-2 | yes | g1-rules.spec.ts | TC-R3-2 R3 reply draft 20 chars at line → OK |
+| TC-R3-3 | yes | g1-rules.spec.ts | TC-R3-3 R3 reply draft 21 chars above line → OK |
+| TC-R4-1 | yes | g1-rules.spec.ts | TC-R4-1 R4 message length 4 ("help") → INVALID |
+| TC-R4-2 | yes | g1-rules.spec.ts | TC-R4-2 R4 message length 5 ("helps") → OK |
+| TC-R4-3 | yes | g1-rules.spec.ts | TC-R4-3 R4 message length 6 ("help!!") → OK |
+| TC-R4-4 | yes | g1-rules.spec.ts | TC-R4-4 R4 category outside the list (BILLING) → INVALID |
+| TC-R4-5 | yes | g1-rules.spec.ts | TC-R4-5 R4 length counted after trim ("   help   ") → INVALID |
+| TC-RES-1 | yes | g2b-submit.spec.ts | TC-RES-1 newest on top · all attributes · updates without reload |
+| TC-RES-2 | yes | g2d-review.spec.ts | TC-RES-2 ≥ 300 rows on one page, no paging |
+| TC-SCOPE-1 | yes | g2a-auth.spec.ts | TC-SCOPE-1 no automatic reply to customers and no calls to outside services |
+| TC-SSE-1 | yes | g1-rules.spec.ts | TC-SSE-1 reply draft streams over SSE and grows at least 3 times before the final status |
+| TC-STAMP-1 | yes | g2a-auth.spec.ts | TC-STAMP-1 build-stamp on every page |
+| TC-TEL-1 | yes | g2c-queue.spec.ts | TC-TEL-1 telemetry-pending = P (normal QUEUED + PROCESSING only) |

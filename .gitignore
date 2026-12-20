@@ -16,3 +16,7 @@ node_modules/
 .next/
 __pycache__/
 .DS_Store
+
+# ผลรัน Playwright ที่สร้างใหม่ทุกครั้ง
+hw/test/e2e/test-results/
+hw/test/e2e/playwright-report/

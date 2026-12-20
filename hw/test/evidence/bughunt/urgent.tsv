@@ -1,0 +1,7 @@
+TC	method	endpoint	urgent	lines	HTTP	error	trace	network	line
+TC-G3-1	POST	/api/submit	true	4	201		test-results/g2b-submit-TC-G3-1-urgent--8deab-ccepted-·-data-urgent-true--chromium/trace.zip	2-trace.network	27
+TC-G3-1	POST	/api/submit	true	5	400	กรุณาลดจำนวนข้อความในชุดด่วน	test-results/g2b-submit-TC-G3-1-urgent--8deab-ccepted-·-data-urgent-true--chromium/trace.zip	2-trace.network	28
+TC-G4-1	POST	/api/submit	true	5	400	กรุณาลดจำนวนข้อความในชุดด่วน	test-results/g2c-queue-TC-G4-1-at-most--e2e58-hile-normal-items-wait-4-1--chromium/trace.zip	3-trace.network	28
+TC-G4-2	POST	/api/submit	true	5	400	กรุณาลดจำนวนข้อความในชุดด่วน	test-results/g2c-queue-TC-G4-2-no-norma-a67d2-y-number-of-urgent-in-a-row-chromium/trace.zip	3-trace.network	27
+TC-G6-4	POST	/api/submit	true	5	400	กรุณาลดจำนวนข้อความในชุดด่วน	test-results/g2c-queue-TC-G6-4-queue-fu-98ceb-cepted-and-not-counted-in-P-chromium/trace.zip	4-trace.network	27
+TC-TEL-1	POST	/api/submit	true	5	400	กรุณาลดจำนวนข้อความในชุดด่วน	test-results/g2c-queue-TC-TEL-1-telemet-cc9a7-mal-QUEUED-PROCESSING-only--chromium/trace.zip	1-trace.network	28

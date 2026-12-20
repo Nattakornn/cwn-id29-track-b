@@ -1,0 +1,264 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/supporttriage/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "TC-R4-5"
+    ],
+    "configFile": "/workspace/plans/supporttriage/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/supporttriage/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/supporttriage/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/supporttriage/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/supporttriage/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/supporttriage/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/supporttriage/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "baseURL": "http://127.0.0.1:3431",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/supporttriage/test/evidence/retest/results-run2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "g1-rules.spec.ts",
+      "file": "g1-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R4-5 R4 length counted after trim (\"   help   \") → INVALID",
+          "ok": true,
+          "tags": [
+            "group1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R4 · BR-G2",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 95,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"   help   \"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 95,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"INVALID\",\"message\":\"   help   \",\"msgLen\":4}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 95,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "91"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"1057\",\"batch\":\"91\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"1\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"2e040adcc3027a36984501879099d7bb\",\"message\":\"   help   \",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"   help   \",\"msg_len\":4,\"status\":\"INVALID\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3835,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T02:01:14.199Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R4 · BR-G2",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 95,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"   help   \"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 95,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"INVALID\",\"message\":\"   help   \",\"msgLen\":4}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 95,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "91"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"1057\",\"batch\":\"91\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"1\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"2e040adcc3027a36984501879099d7bb\",\"message\":\"   help   \",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"   help   \",\"msg_len\":4,\"status\":\"INVALID\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-6355725ae22d29dbc8dd",
+          "file": "g1-rules.spec.ts",
+          "line": 95,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T02:01:13.876Z",
+    "duration": 4269.869,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,25 @@
+2026-12-20T01:56:49+00:00
+BUG_MODE=0 WEB_PORT=3431 docker compose -p supporttriage up -d web
+ Container supporttriage-db-1 Running 
+ Container supporttriage-mock-ai-0-1 Running 
+ Container supporttriage-mock-ai-1-1 Running 
+ Container supporttriage-nginx-1 Running 
+ Container supporttriage-web-1 Recreate 
+ Container supporttriage-web-1 Recreated 
+ Container supporttriage-db-1 Waiting 
+ Container supporttriage-db-1 Healthy 
+ Container supporttriage-web-1 Starting 
+ Container supporttriage-web-1 Started 
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+STUDENT_TAG=hw-29b-axq9g1
+ENABLE_TEST_API=1
+AI_MODE=mock
+BUG_MODE=0
+MOCK_DELAY_MS=200
+db running
+mock-ai-0 running
+mock-ai-1 running
+nginx running
+web running
+2026-12-20T01:56:52+00:00

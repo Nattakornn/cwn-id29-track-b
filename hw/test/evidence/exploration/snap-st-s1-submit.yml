@@ -1,0 +1,33 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - link "SupportTriage SupportTriage" [ref=f1e3] [cursor=pointer]:
+      - /url: /
+      - img "SupportTriage" [ref=f1e4]
+      - generic [ref=f1e5]: SupportTriage
+    - navigation [ref=f1e6]:
+      - link "ส่งงาน" [ref=f1e7] [cursor=pointer]:
+        - /url: ""
+      - link "ผลการจัดหมวด" [ref=f1e8] [cursor=pointer]:
+        - /url: /results
+    - generic [ref=f1e9]:
+      - generic [ref=f1e10]: staff1 · U1
+      - button "ออกจากระบบ" [ref=f1e11] [cursor=pointer]
+  - main [ref=f1e12]:
+    - generic [ref=f1e13]:
+      - heading "ส่งข้อความลูกค้า" [level=1] [ref=f1e14]
+      - generic [ref=f1e15]:
+        - generic [ref=f1e16]: ข้อความ (1 บรรทัดต่อ 1 ข้อความ · ชุดละไม่เกิน 30 ข้อความ · ข้อความละไม่เกิน 500 ตัวอักษร)
+        - textbox "ข้อความ (1 บรรทัดต่อ 1 ข้อความ · ชุดละไม่เกิน 30 ข้อความ · ข้อความละไม่เกิน 500 ตัวอักษร)" [ref=f1e17]:
+          - /placeholder: วางข้อความลูกค้า บรรทัดละ 1 ข้อความ
+        - generic [ref=f1e18]:
+          - checkbox "งานด่วน (ชุดด่วนไม่เกิน 5 ข้อความ)" [ref=f1e19]
+          - text: งานด่วน (ชุดด่วนไม่เกิน 5 ข้อความ)
+        - generic [ref=f1e20]:
+          - button "ส่งงาน" [ref=f1e21] [cursor=pointer]
+          - link "ดูผลการจัดหมวด" [ref=f1e22] [cursor=pointer]:
+            - /url: /results
+  - contentinfo [ref=f1e23]:
+    - text: hw-29b-axq9g1 · mock · nogit ·
+    - time [ref=f1e24]: 2026-12-19 17:35:44 UTC
+    - text: · nonce axq9g1jdl41z
+  - alert [ref=f1e25]

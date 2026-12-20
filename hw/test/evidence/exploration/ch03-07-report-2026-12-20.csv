@@ -1,0 +1,3 @@
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-20,U1,7,5,0,0,1,1,100.0
+2026-12-20,U2,5,3,1,1,0,0,60.0

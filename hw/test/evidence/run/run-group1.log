@@ -1,0 +1,69 @@
+run start 2026-12-20T01:07:37Z
+npm notice run supporttriage-e2e@1.0.0 npx
+npm notice run 'playwright' test tests/g1-rules.spec.ts
+
+Running 20 tests using 1 worker
+
+  ✓   1 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R1-1 R1 money conf 74 below 75 → WARN @group1 @minimum (3.9s)
+  ✓   2 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R1-2 R1 money conf 75 at line → ALERT @group1 @minimum (4.0s)
+  ✓   3 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R1-3 R1 money conf 76 above line → ALERT @group1 @minimum (4.1s)
+  ✓   4 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R1-4 R1 money category CANCEL 75 → ALERT @group1 @minimum (3.9s)
+  ✓   5 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R1-5 R1 money category PAYMENT 75 → ALERT @group1 @minimum (4.0s)
+  ✓   6 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R2-1 R2 other category conf 59 below 60 → WARN @group1 @minimum (3.9s)
+  ✓   7 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R2-2 R2 other category conf 60 at line → OK @group1 @minimum (4.0s)
+  ✓   8 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R2-3 R2 other category conf 61 above line → OK @group1 @minimum (3.9s)
+  ✓   9 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R3-1 R3 reply draft 19 chars below 20 → WARN @group1 @minimum (5.0s)
+  ✓  10 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R3-2 R3 reply draft 20 chars at line → OK @group1 @minimum (5.1s)
+  ✓  11 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R3-3 R3 reply draft 21 chars above line → OK @group1 @minimum (5.0s)
+  ✓  12 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-1 R4 message length 4 ("help") → INVALID @group1 @minimum (3.9s)
+  ✓  13 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-2 R4 message length 5 ("helps") → OK @group1 @minimum (3.9s)
+  ✓  14 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-3 R4 message length 6 ("help!!") → OK @group1 @minimum (4.0s)
+  ✓  15 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-4 R4 category outside the list (BILLING) → INVALID @group1 @minimum (4.0s)
+  ✘  16 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-5 R4 length counted after trim ("   help   ") → INVALID @group1 (4.0s)
+  ✓  17 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-PRI-1 G7 R1 ALERT + R3 WARN → ALERT @group1 @minimum (4.0s)
+  ✓  18 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-PRI-2 G7 R4 INVALID + R1 ALERT → INVALID @group1 @minimum (3.9s)
+  ✓  19 [chromium] › tests/g1-rules.spec.ts:94:3 › TC-PRI-3 G7 R2 WARN + R3 WARN → WARN @group1 (3.9s)
+  ✓  20 [chromium] › tests/g1-rules.spec.ts:110:1 › TC-SSE-1 reply draft streams over SSE and grows at least 3 times before the final status @group1 @minimum (3.6s)
+
+
+  1) [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-5 R4 length counted after trim ("   help   ") → INVALID @group1 
+
+    Error: result-message (trimmed)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "help"
+    Received: "   help   "
+
+      60 |   if (tc.expect.message !== undefined) {
+      61 |     // exact text (toHaveText would normalise the spaces this case is about)
+    > 62 |     expect.soft(actual.message, 'result-message (trimmed)').toBe(tc.expect.message);
+         |                                                             ^
+      63 |   }
+      64 |   // common expectations of ST-RULE
+      65 |   expect.soft(actual.unit, 'data-unit').toBe('U1');
+        at runRuleCase (/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts:62:61)
+        at /workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts:105:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/g1-rules.spec.ts:94:3 › TC-R4-5 R4 length counted after trim ("   help   ") → INVALID @group1 
+  19 passed (1.4m)
+run end 2026-12-20T01:09:00Z

@@ -1,0 +1,2731 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/supporttriage/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "tests/g1-rules.spec.ts"
+    ],
+    "configFile": "/workspace/plans/supporttriage/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/supporttriage/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/supporttriage/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/plans/supporttriage/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/supporttriage/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/plans/supporttriage/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/supporttriage/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "baseURL": "http://127.0.0.1:3431",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/supporttriage/test/evidence/run/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "g1-rules.spec.ts",
+      "file": "g1-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 money conf 74 below 75 → WARN",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R1",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[REFUND:74:120]] refund please\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"WARN\",\"category\":\"REFUND\",\"conf\":74}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "79"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"580\",\"batch\":\"79\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"1\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"59ac0c20c655c990d0cd057ae8ed9f24\",\"message\":\"[[REFUND:74:120]] refund please\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"74\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[REFUND:74:120]] refund please\",\"msg_len\":13,\"status\":\"WARN\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3906,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:07:38.171Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R1",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[REFUND:74:120]] refund please\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"WARN\",\"category\":\"REFUND\",\"conf\":74}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "79"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"580\",\"batch\":\"79\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"1\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"59ac0c20c655c990d0cd057ae8ed9f24\",\"message\":\"[[REFUND:74:120]] refund please\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"74\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[REFUND:74:120]] refund please\",\"msg_len\":13,\"status\":\"WARN\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-1-R1-money-conf-74-below-75-→-WARN-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-1-R1-money-conf-74-below-75-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-b46d5ff6f54e47289ac5",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 R1 money conf 75 at line → ALERT",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R1",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[REFUND:75:120]] refund please\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"ALERT\",\"conf\":75}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "80"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"581\",\"batch\":\"80\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"2\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"0d8aaeb595a13adac3f9f86562817884\",\"message\":\"[[REFUND:75:120]] refund please\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"75\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[REFUND:75:120]] refund please\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:07:42.170Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R1",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[REFUND:75:120]] refund please\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"ALERT\",\"conf\":75}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "80"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"581\",\"batch\":\"80\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"2\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"0d8aaeb595a13adac3f9f86562817884\",\"message\":\"[[REFUND:75:120]] refund please\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"75\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[REFUND:75:120]] refund please\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-2-R1-money-conf-75-at-line-→-ALERT-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-2-R1-money-conf-75-at-line-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-5874678cfa1613e11bc0",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 R1 money conf 76 above line → ALERT",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R1",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[REFUND:76:120]] refund please\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"ALERT\",\"conf\":76}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "81"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"582\",\"batch\":\"81\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"3\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"589fb1613deb7cb85dc22a9aff71712f\",\"message\":\"[[REFUND:76:120]] refund please\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"76\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[REFUND:76:120]] refund please\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4071,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:07:46.219Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R1",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[REFUND:76:120]] refund please\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"ALERT\",\"conf\":76}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "81"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"582\",\"batch\":\"81\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"3\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"589fb1613deb7cb85dc22a9aff71712f\",\"message\":\"[[REFUND:76:120]] refund please\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"76\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[REFUND:76:120]] refund please\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-3-R1-money-conf-76-above-line-→-ALERT-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-3-R1-money-conf-76-above-line-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-0bcd010e3ecbfca2a6d0",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 R1 money category CANCEL 75 → ALERT",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R1",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[CANCEL:75:120]] cancellation fee\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"ALERT\",\"category\":\"CANCEL\",\"intent\":\"check_cancellation_fee\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "82"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"583\",\"batch\":\"82\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"4\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"5aa6bb93d7435c73e2daade590c55321\",\"message\":\"[[CANCEL:75:120]] cancellation fee\",\"category\":\"CANCEL\",\"intent\":\"check_cancellation_fee\",\"conf\":\"75\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[CANCEL:75:120]] cancellation fee\",\"msg_len\":16,\"status\":\"ALERT\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:07:50.294Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R1",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[CANCEL:75:120]] cancellation fee\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"ALERT\",\"category\":\"CANCEL\",\"intent\":\"check_cancellation_fee\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "82"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"583\",\"batch\":\"82\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"4\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"5aa6bb93d7435c73e2daade590c55321\",\"message\":\"[[CANCEL:75:120]] cancellation fee\",\"category\":\"CANCEL\",\"intent\":\"check_cancellation_fee\",\"conf\":\"75\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[CANCEL:75:120]] cancellation fee\",\"msg_len\":16,\"status\":\"ALERT\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-4-R1-money-category-CANCEL-75-→-ALERT-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-4-R1-money-category-CANCEL-75-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-d97fe3266be84838851c",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 R1 money category PAYMENT 75 → ALERT",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R1",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[PAYMENT:75:120]] card declined\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"ALERT\",\"category\":\"PAYMENT\",\"intent\":\"check_payment_methods\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "83"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"584\",\"batch\":\"83\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"5\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"a4ac231c8460fd9c865cef034b45dd50\",\"message\":\"[[PAYMENT:75:120]] card declined\",\"category\":\"PAYMENT\",\"intent\":\"check_payment_methods\",\"conf\":\"75\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[PAYMENT:75:120]] card declined\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3967,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:07:54.196Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R1",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[PAYMENT:75:120]] card declined\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"ALERT\",\"category\":\"PAYMENT\",\"intent\":\"check_payment_methods\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "83"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"584\",\"batch\":\"83\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"5\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"a4ac231c8460fd9c865cef034b45dd50\",\"message\":\"[[PAYMENT:75:120]] card declined\",\"category\":\"PAYMENT\",\"intent\":\"check_payment_methods\",\"conf\":\"75\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[PAYMENT:75:120]] card declined\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-5-R1-money-category-PAYMENT-75-→-ALERT-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R1-5-R1-money-category-PAYMENT-75-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-ccef3e1a01bc04af0a24",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 R2 other category conf 59 below 60 → WARN",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R2",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:59:120]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"WARN\",\"conf\":59}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "84"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"585\",\"batch\":\"84\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"6\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"0bcbc153e0f4ec89484797a43ce29d78\",\"message\":\"[[ORDER:59:120]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"59\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:59:120]] where is it\",\"msg_len\":11,\"status\":\"WARN\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3893,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:07:58.167Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R2",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:59:120]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"WARN\",\"conf\":59}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "84"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"585\",\"batch\":\"84\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"6\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"0bcbc153e0f4ec89484797a43ce29d78\",\"message\":\"[[ORDER:59:120]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"59\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:59:120]] where is it\",\"msg_len\":11,\"status\":\"WARN\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R2-1-R2-other-category-conf-59-below-60-→-WARN-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R2-1-R2-other-category-conf-59-below-60-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-8bd9b6548eef2971134e",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 R2 other category conf 60 at line → OK",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R2",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:60:120]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"OK\",\"conf\":60}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "85"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"586\",\"batch\":\"85\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"7\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"ea3c7c4e4b846d4f3e22acf86c735cc7\",\"message\":\"[[ORDER:60:120]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"60\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:60:120]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3997,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:02.063Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R2",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:60:120]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"OK\",\"conf\":60}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "85"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"586\",\"batch\":\"85\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"7\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"ea3c7c4e4b846d4f3e22acf86c735cc7\",\"message\":\"[[ORDER:60:120]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"60\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:60:120]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R2-2-R2-other-category-conf-60-at-line-→-OK-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R2-2-R2-other-category-conf-60-at-line-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-1f9d4cc5a0b2cd300a1d",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 R2 other category conf 61 above line → OK",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R2",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:61:120]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"OK\",\"conf\":61}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "86"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"587\",\"batch\":\"86\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"8\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"56f6e589b1b81380e747b23abbfe68f7\",\"message\":\"[[ORDER:61:120]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"61\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:61:120]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:06.064Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R2",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:61:120]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"OK\",\"conf\":61}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "86"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"587\",\"batch\":\"86\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"8\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"56f6e589b1b81380e747b23abbfe68f7\",\"message\":\"[[ORDER:61:120]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"61\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:61:120]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R2-3-R2-other-category-conf-61-above-line-→-OK-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R2-3-R2-other-category-conf-61-above-line-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-e6527ee7825b820a0e34",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 R3 reply draft 19 chars below 20 → WARN",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R3",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:90:19]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"WARN\",\"replyLength\":19}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "87"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"588\",\"batch\":\"87\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"9\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"0d6ccde36624ac6589bdbc7b5a7bc775\",\"message\":\"[[ORDER:90:19]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:90:19]] where is it\",\"msg_len\":11,\"status\":\"WARN\"}"
+                },
+                {
+                  "type": "reply-draft",
+                  "description": "{\"length\":\"19\",\"text\":\"xxxxxxxxxxxxxxxxxxx\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5048,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:09.943Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R3",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:90:19]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"WARN\",\"replyLength\":19}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "87"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"588\",\"batch\":\"87\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"9\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"0d6ccde36624ac6589bdbc7b5a7bc775\",\"message\":\"[[ORDER:90:19]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:90:19]] where is it\",\"msg_len\":11,\"status\":\"WARN\"}"
+                    },
+                    {
+                      "type": "reply-draft",
+                      "description": "{\"length\":\"19\",\"text\":\"xxxxxxxxxxxxxxxxxxx\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R3-1-R3-reply-draft-19-chars-below-20-→-WARN-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R3-1-R3-reply-draft-19-chars-below-20-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-9317bb561c99b9851912",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 R3 reply draft 20 chars at line → OK",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R3",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:90:20]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"OK\",\"replyLength\":20}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "88"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"589\",\"batch\":\"88\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"10\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"9cd1912c25f972c5749d162410a3f19a\",\"message\":\"[[ORDER:90:20]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:90:20]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                },
+                {
+                  "type": "reply-draft",
+                  "description": "{\"length\":\"20\",\"text\":\"xxxxxxxxxxxxxxxxxxxx\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:14.993Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R3",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:90:20]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"OK\",\"replyLength\":20}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "88"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"589\",\"batch\":\"88\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"10\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"9cd1912c25f972c5749d162410a3f19a\",\"message\":\"[[ORDER:90:20]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:90:20]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                    },
+                    {
+                      "type": "reply-draft",
+                      "description": "{\"length\":\"20\",\"text\":\"xxxxxxxxxxxxxxxxxxxx\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R3-2-R3-reply-draft-20-chars-at-line-→-OK-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R3-2-R3-reply-draft-20-chars-at-line-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-fa2be7376c23f4097ab4",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 R3 reply draft 21 chars above line → OK",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R3",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:90:21]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"OK\",\"replyLength\":21}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "89"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"590\",\"batch\":\"89\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"11\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"a9af7d3120592b1d3082cfe881408644\",\"message\":\"[[ORDER:90:21]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:90:21]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                },
+                {
+                  "type": "reply-draft",
+                  "description": "{\"length\":\"21\",\"text\":\"xxxxxxxxxxxxxxxxxxxxx\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:20.049Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R3",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:90:21]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"OK\",\"replyLength\":21}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "89"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"590\",\"batch\":\"89\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"11\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"a9af7d3120592b1d3082cfe881408644\",\"message\":\"[[ORDER:90:21]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:90:21]] where is it\",\"msg_len\":11,\"status\":\"OK\"}"
+                    },
+                    {
+                      "type": "reply-draft",
+                      "description": "{\"length\":\"21\",\"text\":\"xxxxxxxxxxxxxxxxxxxxx\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R3-3-R3-reply-draft-21-chars-above-line-→-OK-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R3-3-R3-reply-draft-21-chars-above-line-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-01904278f887599d40e4",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 R4 message length 4 (\"help\") → INVALID",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R4",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"help\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"INVALID\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "90"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"591\",\"batch\":\"90\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"12\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"b6f89de245910533de85a553b25844c2\",\"message\":\"help\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"help\",\"msg_len\":4,\"status\":\"INVALID\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3904,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:25.082Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R4",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"help\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"INVALID\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "90"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"591\",\"batch\":\"90\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"12\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"b6f89de245910533de85a553b25844c2\",\"message\":\"help\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"help\",\"msg_len\":4,\"status\":\"INVALID\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-1-R4-message-length-4-help-→-INVALID-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-1-R4-message-length-4-help-→-INVALID-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-971c559d09b7f6845d4a",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 R4 message length 5 (\"helps\") → OK",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R4",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"helps\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"OK\",\"category\":\"ORDER\",\"conf\":90}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "91"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"592\",\"batch\":\"91\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"13\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"839f0525c40aac13cdccac37f04a87a6\",\"message\":\"helps\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"helps\",\"msg_len\":5,\"status\":\"OK\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3924,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:28.989Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R4",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"helps\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"OK\",\"category\":\"ORDER\",\"conf\":90}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "91"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"592\",\"batch\":\"91\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"13\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"839f0525c40aac13cdccac37f04a87a6\",\"message\":\"helps\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"helps\",\"msg_len\":5,\"status\":\"OK\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-2-R4-message-length-5-helps-→-OK-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-2-R4-message-length-5-helps-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-975ac1176f05a41cbbee",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 R4 message length 6 (\"help!!\") → OK",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R4",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"help!!\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"OK\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "92"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"593\",\"batch\":\"92\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"14\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"59caa6547d202b25b3bd82ea0aa5440f\",\"message\":\"help!!\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"help!!\",\"msg_len\":6,\"status\":\"OK\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3962,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:32.916Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R4",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"help!!\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"OK\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "92"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"593\",\"batch\":\"92\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"OK\",\"originalStatus\":\"OK\",\"seq\":\"14\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"59caa6547d202b25b3bd82ea0aa5440f\",\"message\":\"help!!\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"help!!\",\"msg_len\":6,\"status\":\"OK\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-3-R4-message-length-6-help-→-OK-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-3-R4-message-length-6-help-→-OK-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-f594e75073480f190985",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-4 R4 category outside the list (BILLING) → INVALID",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R4",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[BILLING:90:120]] refund please\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"INVALID\",\"category\":\"BILLING\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "93"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"594\",\"batch\":\"93\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"15\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"8d99c183a2f05ab954fe9798e53c5331\",\"message\":\"[[BILLING:90:120]] refund please\",\"category\":\"BILLING\",\"intent\":\"unknown\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[BILLING:90:120]] refund please\",\"msg_len\":13,\"status\":\"INVALID\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:36.881Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R4",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[BILLING:90:120]] refund please\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"INVALID\",\"category\":\"BILLING\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "93"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"594\",\"batch\":\"93\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"15\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"8d99c183a2f05ab954fe9798e53c5331\",\"message\":\"[[BILLING:90:120]] refund please\",\"category\":\"BILLING\",\"intent\":\"unknown\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[BILLING:90:120]] refund please\",\"msg_len\":13,\"status\":\"INVALID\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-4-R4-catego-12201--the-list-BILLING-→-INVALID-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-4-R4-catego-12201--the-list-BILLING-→-INVALID-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-ec3681e0644711eed5a0",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-5 R4 length counted after trim (\"   help   \") → INVALID",
+          "ok": false,
+          "tags": [
+            "group1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-R4 · BR-G2",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"   help   \"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"INVALID\",\"message\":\"help\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "94"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"595\",\"batch\":\"94\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"16\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"32abbe5b9801cd4054226174d90adbbb\",\"message\":\"   help   \",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"   help   \",\"msg_len\":4,\"status\":\"INVALID\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3996,
+                  "error": {
+                    "message": "Error: result-message (trimmed)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"help\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m   \u001b[27mhelp\u001b[7m   \u001b[27m\"\u001b[39m",
+                    "stack": "Error: result-message (trimmed)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"help\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m   \u001b[27mhelp\u001b[7m   \u001b[27m\"\u001b[39m\n    at runRuleCase (/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts:62:61)\n    at /workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts:105:7",
+                    "location": {
+                      "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                      "column": 61,
+                      "line": 62
+                    },
+                    "snippet": "  60 |   if (tc.expect.message !== undefined) {\n  61 |     // exact text (toHaveText would normalise the spaces this case is about)\n> 62 |     expect.soft(actual.message, 'result-message (trimmed)').toBe(tc.expect.message);\n     |                                                             ^\n  63 |   }\n  64 |   // common expectations of ST-RULE\n  65 |   expect.soft(actual.unit, 'data-unit').toBe('U1');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "column": 61,
+                        "line": 62
+                      },
+                      "message": "Error: result-message (trimmed)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"help\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m   \u001b[27mhelp\u001b[7m   \u001b[27m\"\u001b[39m\n\n  60 |   if (tc.expect.message !== undefined) {\n  61 |     // exact text (toHaveText would normalise the spaces this case is about)\n> 62 |     expect.soft(actual.message, 'result-message (trimmed)').toBe(tc.expect.message);\n     |                                                             ^\n  63 |   }\n  64 |   // common expectations of ST-RULE\n  65 |   expect.soft(actual.unit, 'data-unit').toBe('U1');\n    at runRuleCase (/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts:62:61)\n    at /workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts:105:7"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:40.856Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-R4 · BR-G2",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"   help   \"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"INVALID\",\"message\":\"help\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "94"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"595\",\"batch\":\"94\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"16\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"32abbe5b9801cd4054226174d90adbbb\",\"message\":\"   help   \",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"   help   \",\"msg_len\":4,\"status\":\"INVALID\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-R4-5-R4-length-counted-after-trim-help-→-INVALID-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "column": 61,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-6355725ae22d29dbc8dd",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 G7 R1 ALERT + R3 WARN → ALERT",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-G7",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[PAYMENT:90:10]] card declined\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"ALERT\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "95"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"596\",\"batch\":\"95\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"1\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"e298d2b56135402822c9eef1129ff486\",\"message\":\"[[PAYMENT:90:10]] card declined\",\"category\":\"PAYMENT\",\"intent\":\"check_payment_methods\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[PAYMENT:90:10]] card declined\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:45.344Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-G7",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[PAYMENT:90:10]] card declined\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"ALERT\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "95"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"596\",\"batch\":\"95\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"ALERT\",\"originalStatus\":\"ALERT\",\"seq\":\"1\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"e298d2b56135402822c9eef1129ff486\",\"message\":\"[[PAYMENT:90:10]] card declined\",\"category\":\"PAYMENT\",\"intent\":\"check_payment_methods\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[PAYMENT:90:10]] card declined\",\"msg_len\":13,\"status\":\"ALERT\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-PRI-1-G7-R1-ALERT-R3-WARN-→-ALERT-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-PRI-1-G7-R1-ALERT-R3-WARN-→-ALERT-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-6830b2f318e0fdd152a1",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 G7 R4 INVALID + R1 ALERT → INVALID",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-G7",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[REFUND:90:120]] hi\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"INVALID\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "96"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"597\",\"batch\":\"96\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"2\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"1785880b1c8cbcca1a5f7c527f52b36c\",\"message\":\"[[REFUND:90:120]] hi\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"90\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[REFUND:90:120]] hi\",\"msg_len\":2,\"status\":\"INVALID\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3879,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:49.488Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-G7",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[REFUND:90:120]] hi\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"INVALID\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "96"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"597\",\"batch\":\"96\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"INVALID\",\"originalStatus\":\"INVALID\",\"seq\":\"2\",\"attempts\":\"1\",\"upstream\":\"172.19.0.3:8001\",\"requestId\":\"1785880b1c8cbcca1a5f7c527f52b36c\",\"message\":\"[[REFUND:90:120]] hi\",\"category\":\"REFUND\",\"intent\":\"check_refund_policy\",\"conf\":\"90\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[REFUND:90:120]] hi\",\"msg_len\":2,\"status\":\"INVALID\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-PRI-2-G7-R4-INVALID-R1-ALERT-→-INVALID-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-PRI-2-G7-R4-INVALID-R1-ALERT-→-INVALID-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-bd1c1c34c4c7e8295218",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-3 G7 R2 WARN + R3 WARN → WARN",
+          "ok": true,
+          "tags": [
+            "group1"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "BR-G7",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:59:10]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "expected",
+                  "description": "{\"status\":\"WARN\"}",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 94,
+                    "column": 3
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "97"
+                },
+                {
+                  "type": "actual",
+                  "description": "{\"id\":\"598\",\"batch\":\"97\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"3\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"1508061908b7e0347f2dab949b441c10\",\"message\":\"[[ORDER:59:10]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"59\"}"
+                },
+                {
+                  "type": "api-item",
+                  "description": "{\"message\":\"[[ORDER:59:10]] where is it\",\"msg_len\":11,\"status\":\"WARN\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:53.371Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "BR-G7",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:59:10]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "expected",
+                      "description": "{\"status\":\"WARN\"}",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 94,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "97"
+                    },
+                    {
+                      "type": "actual",
+                      "description": "{\"id\":\"598\",\"batch\":\"97\",\"item\":\"1\",\"unit\":\"U1\",\"urgent\":\"false\",\"status\":\"WARN\",\"originalStatus\":\"WARN\",\"seq\":\"3\",\"attempts\":\"1\",\"upstream\":\"172.19.0.4:8002\",\"requestId\":\"1508061908b7e0347f2dab949b441c10\",\"message\":\"[[ORDER:59:10]] where is it\",\"category\":\"ORDER\",\"intent\":\"cancel_order\",\"conf\":\"59\"}"
+                    },
+                    {
+                      "type": "api-item",
+                      "description": "{\"message\":\"[[ORDER:59:10]] where is it\",\"msg_len\":11,\"status\":\"WARN\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-PRI-3-G7-R2-WARN-R3-WARN-→-WARN-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-PRI-3-G7-R2-WARN-R3-WARN-→-WARN-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-7a3e7bba317c11806a89",
+          "file": "g1-rules.spec.ts",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "TC-SSE-1 reply draft streams over SSE and grows at least 3 times before the final status",
+          "ok": true,
+          "tags": [
+            "group1",
+            "minimum"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "rule",
+                  "description": "FR-07 · FR-14 · NFR-05",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 110,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "input",
+                  "description": "\"[[ORDER:90:120]] where is it\"",
+                  "location": {
+                    "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                    "line": 110,
+                    "column": 1
+                  }
+                },
+                {
+                  "type": "batch",
+                  "description": "98"
+                },
+                {
+                  "type": "sse",
+                  "description": "{\"increases\":12,\"decreases\":0,\"lens\":\"0,0,10,20,30,40,50,60,70,80,90,100,110,120\",\"firstOkIndex\":14,\"samples\":15,\"ttft\":\"215\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T01:08:57.251Z",
+                  "annotations": [
+                    {
+                      "type": "rule",
+                      "description": "FR-07 · FR-14 · NFR-05",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 110,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "input",
+                      "description": "\"[[ORDER:90:120]] where is it\"",
+                      "location": {
+                        "file": "/workspace/plans/supporttriage/test/e2e/tests/g1-rules.spec.ts",
+                        "line": 110,
+                        "column": 1
+                      }
+                    },
+                    {
+                      "type": "batch",
+                      "description": "98"
+                    },
+                    {
+                      "type": "sse",
+                      "description": "{\"increases\":12,\"decreases\":0,\"lens\":\"0,0,10,20,30,40,50,60,70,80,90,100,110,120\",\"firstOkIndex\":14,\"samples\":15,\"ttft\":\"215\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "sse-samples.json",
+                      "contentType": "application/json",
+                      "body": "WwogewogICJsZW4iOiAwLAogICJzdGF0dXMiOiAiUVVFVUVEIiwKICAic3RyZWFtaW5nIjogdHJ1ZSwKICAidCI6IDAsCiAgInNyYyI6ICJpbml0IgogfSwKIHsKICAibGVuIjogMCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogMjkxLAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiAxMCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogMzkyLAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiAyMCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogNDk0LAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiAzMCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogNTk0LAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiA0MCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogNjk1LAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiA1MCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogNzk3LAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiA2MCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogOTAzLAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiA3MCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogMTAwMCwKICAic3JjIjogIm1vIgogfSwKIHsKICAibGVuIjogODAsCiAgInN0YXR1cyI6ICJQUk9DRVNTSU5HIiwKICAic3RyZWFtaW5nIjogdHJ1ZSwKICAidCI6IDExMDAsCiAgInNyYyI6ICJtbyIKIH0sCiB7CiAgImxlbiI6IDkwLAogICJzdGF0dXMiOiAiUFJPQ0VTU0lORyIsCiAgInN0cmVhbWluZyI6IHRydWUsCiAgInQiOiAxMjAzLAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiAxMDAsCiAgInN0YXR1cyI6ICJQUk9DRVNTSU5HIiwKICAic3RyZWFtaW5nIjogdHJ1ZSwKICAidCI6IDEzMDIsCiAgInNyYyI6ICJtbyIKIH0sCiB7CiAgImxlbiI6IDExMCwKICAic3RhdHVzIjogIlBST0NFU1NJTkciLAogICJzdHJlYW1pbmciOiB0cnVlLAogICJ0IjogMTQwMywKICAic3JjIjogIm1vIgogfSwKIHsKICAibGVuIjogMTIwLAogICJzdGF0dXMiOiAiUFJPQ0VTU0lORyIsCiAgInN0cmVhbWluZyI6IHRydWUsCiAgInQiOiAxNTA1LAogICJzcmMiOiAibW8iCiB9LAogewogICJsZW4iOiAxMjAsCiAgInN0YXR1cyI6ICJPSyIsCiAgInN0cmVhbWluZyI6IGZhbHNlLAogICJ0IjogMTUwOCwKICAic3JjIjogIm1vIgogfQpd"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-SSE-1-reply-dr-33424-mes-before-the-final-status-chromium/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/supporttriage/test/e2e/test-results/g1-rules-TC-SSE-1-reply-dr-33424-mes-before-the-final-status-chromium/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2647f332cf234c03518-01553d640d4de54d2f14",
+          "file": "g1-rules.spec.ts",
+          "line": 110,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T01:07:37.825Z",
+    "duration": 83042.336,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

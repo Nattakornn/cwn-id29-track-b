@@ -1,0 +1,178 @@
+{
+ "run_id": "supporttriage-ai-20261219-214436",
+ "mode": "run",
+ "goal": "เติมสคริปต์ฝั่ง AI ที่ยังขาดของ SupportTriage (แทร็ก B · hw-29b-axq9g1 · nonce axq9g1jdl41z · SEED 4244117970) ในโฟลเดอร์ app เดิม ให้รันระยะ M · C บนเครื่องเช่า 2 GPU ได้ครบ",
+ "created": "2026-12-19T21:44:36+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "F2": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "F2",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/supporttriage/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมสคริปต์ฝั่ง AI ที่ยังขาดของ SupportTriage (แทร็ก B · hw-29b-axq9g1 · nonce axq9g1jdl41z · SEED 4244117970) ในโฟลเดอร์ app เดิม ให้รันระยะ M · C บนเครื่องเช่า 2 GPU ได้ครบ\nคุณรับผิดชอบบล็อก F2 (1 ใน 3 บล็อก): เติม ai/serve: start_c1/c2 · stop_all · nginx confs · README\nรายละเอียดงาน: อ่าน ai/serve/start_c3.sh ก่อน (ห้ามเขียนทับ) · /workspace/supporttriage/ref/README-final.md การวัด Serving + รูปแบบล็อก NGINX · README-final ข้อควรระวังแทร็ก B (vllm ดึง transformers 5) · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/app/ai/serve/start_c1.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/serve/start_c1.sh (vLLM 1 replica GPU0 :8001 --max-num-seqs 1) start_c2.sh (1 replica GPU0 :8001 continuous batching) stop_all.sh (ฆ่า VLLM::EngineCore ที่ค้าง และรอ nvidia-smi ว่าง) · ใช้ตัวเลือกชุดเดียวกับ start_c3.sh ที่มีอยู่ (--enable-lora --lora-modules trained=<ADAPTER_DIR> --served-model-name baseline --max-logprobs) · nginx.conf (c3) nginx_c1.conf nginx_c2.conf ตาม /workspace/supporttriage/ref/docs/DESIGN.md 5.6 (proxy_buffering off · log hw ที่ /root/hw/results/serving/ · include /etc/nginx/hw_api_key.conf · upstream 127.0.0.1) · switch_config.sh <c1|c2|c3> · make_api_key_conf.sh · ai/serve/README.md\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุ (ไม่จำกัดแค่ไฟล์ผลหลัก) และแก้ไฟล์เดิมได้เฉพาะจุดที่ต้องเชื่อมกัน · ห้ามลบหรือเขียนทับงานเดิมทั้งไฟล์\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-19T21:44:40+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "value": "F2 ครบ 9 ไฟล์ใน `ai/serve/` ได้แก่ `start_c{1,2}.sh`, `stop_all.sh`, `switch_config.sh`, `make_api_key_conf.sh`, `nginx*.conf` และ `README.md` ผ่าน ShellCheck และทดสอบ NGINX บน CPU ยังไม่ได้ทดสอบ GPU จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-ai-20261219-214436/out/F2.md",
+   "ended": "2026-12-19T21:50:49+07:00",
+   "duration_s": 369.1,
+   "review": null
+  },
+  "F3": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "F3",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/supporttriage/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมสคริปต์ฝั่ง AI ที่ยังขาดของ SupportTriage (แทร็ก B · hw-29b-axq9g1 · nonce axq9g1jdl41z · SEED 4244117970) ในโฟลเดอร์ app เดิม ให้รันระยะ M · C บนเครื่องเช่า 2 GPU ได้ครบ\nคุณรับผิดชอบบล็อก F3 (1 ใน 3 บล็อก): เติม ai/eval + failover + summarize (สตรีม)\nรายละเอียดงาน: อ่าน /workspace/supporttriage/ref/README-final.md การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบของไฟล์ผล · ai/common/prompt.py metrics.py · ai/loadgen/loadgen.py (ใช้ฟังก์ชันซ้ำ) · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/app/ai/eval/eval_hidden.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/eval/eval_val.py → RESULTS_DIR/train/val_predictions.jsonl (baseline+trained บน val 800 แถวของ split.json · มี truth) และพิมพ์ macro_f1/acc_intent/json_valid · ai/eval/eval_hidden.py → RESULTS_DIR/quality/baseline_predictions.jsonl และ predictions.jsonl ตาม schema ใน README-final (ORDER จาก nonce · 4 คำขอพร้อมกัน · 1 คำขอต่อรายการ · stream · temperature 0 · max_tokens 256 · ผ่าน http://127.0.0.1:8080 เท่านั้น · answer = JSON ที่ parse ได้หรือ null · request_id/upstream จาก header) · ai/eval/compute_metrics.py ใช้ ai/common/metrics.py · ai/loadgen/failover.py · ai/loadgen/summarize.py → summary.json (ttft_p95_ms speed_p5_tps tokens_per_s) · ai/loadgen/test_summarize.py ผ่าน\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุ (ไม่จำกัดแค่ไฟล์ผลหลัก) และแก้ไฟล์เดิมได้เฉพาะจุดที่ต้องเชื่อมกัน · ห้ามลบหรือเขียนทับงานเดิมทั้งไฟล์\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo2",
+   "started": "2026-12-19T21:44:40+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "ผมเขียน `ai/eval/eval_hidden.py` (ไฟล์ผลหลัก), `ai/eval/eval_val.py`, `ai/eval/compute_metrics.py`, `ai/loadgen/{failover,summarize,test_summarize,harness}.py` และ `ai/loadgen/requirements.txt` (aiohttp) แล้ว โดยไม่ได้แก้ไฟล์เดิมเลย และใช้ฟังก์ชันใน `loadgen.py` กับ `common/metrics.py` ซ้ำ ผ่านเกณฑ์เสร็จทุกข้อเท่าที่ตรวจบน CPU ได้ ได้แก่ `--help` ครบทุกสคริปต์ · dry-run ผ่านทุกตัวกับ mock ของ NGINX+vLLM ที่เขียนไว้ใน `harness.py` · `test_summarize.py` ผ่าน 14/14 · `test_metrics` และ `loadgen --self-test` ยังผ่าน ส่วนการรันจริงผ่าน `127.0.0.1:8080` บนเครื่อง GPU ยังไม่ได้ทดสอบ และเครื่องนี้มี Python 3.12 ไม่ใช่ 3.11",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-ai-20261219-214436/out/F3.md",
+   "ended": "2026-12-19T21:52:35+07:00",
+   "duration_s": 474.3,
+   "review": null
+  },
+  "F4": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "F4",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/supporttriage/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: เติมสคริปต์ฝั่ง AI ที่ยังขาดของ SupportTriage (แทร็ก B · hw-29b-axq9g1 · nonce axq9g1jdl41z · SEED 4244117970) ในโฟลเดอร์ app เดิม ให้รันระยะ M · C บนเครื่องเช่า 2 GPU ได้ครบ\nคุณรับผิดชอบบล็อก F4 (1 ใน 3 บล็อก): เติม gpu_agent + dashboard server/หน้า + backcheck\nรายละเอียดงาน: อ่าน dashboard/capture.mjs ก่อน (ห้ามเขียนใหม่ทั้งไฟล์) · /workspace/supporttriage/ref/README-final.md ระบบหลักฐาน ขั้นที่ 4 และ 7 · ค่าลับ/พาธทั้งหมดรับจาก argument หรือ env · อ่านไฟล์ที่มีอยู่แล้วใน app/ ก่อน (ห้ามเขียนทับไฟล์เดิมทั้งไฟล์ แก้ได้เฉพาะจุดที่ต้องเชื่อม) · ต้องรันได้จริงบน Ubuntu + Python 3.11 ของเครื่องเช่า 2 GPU · ทุกสคริปต์ Python มี --help และรันแบบ dry-run บน CPU ได้ · ห้ามใส่ความลับจริง\nไฟล์ผลที่ต้องเขียน: /workspace/plans/supporttriage/app/dashboard/server.mjs (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/supporttriage/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/gpu_agent.py (127.0.0.1:9100 · JSON: nvidia-smi ทุก GPU · train-log/val-log ล่าสุด · ความคืบหน้า eval จากไฟล์ predictions · phase จาก ~/hw/PHASE · sha สั้นของ ~/evidence) · dashboard/server.mjs (พอร์ต 9200 ส่ง index.html + proxy /agent ไป localhost:9100 ผ่าน SSH tunnel + เสิร์ฟภาพ Vast ล่าสุด) · dashboard/index.html 1280x720 4 ช่องตาม README-final ขั้นที่ 4 (มุมจอ UTC nonce sha phase) · dashboard/backcheck.mjs (Playwright · storage state จาก --state · เบลออีเมล ยอดเงิน API key · Billing → Instances ≤ 60 วินาที · มุมจอ UTC + nonce · mp4 1280x720) · dashboard/package.json · dashboard/README.md ลำดับคำสั่ง (ssh -L 9100 · node server.mjs · node capture.mjs ...) · ปรับ capture.mjs เท่าที่จำเป็นให้เข้ากัน\nเขียนได้ทุกไฟล์ที่เกณฑ์เสร็จระบุ (ไม่จำกัดแค่ไฟล์ผลหลัก) และแก้ไฟล์เดิมได้เฉพาะจุดที่ต้องเชื่อมกัน · ห้ามลบหรือเขียนทับงานเดิมทั้งไฟล์\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-19T21:44:40+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `ai/gpu_agent.py` และ `dashboard/{server.mjs,index.html,backcheck.mjs,package.json,README.md}` พร้อมปรับ `capture.mjs` เฉพาะจุดแล้ว  \nผ่านการทดสอบ CPU และ Chromium จำลอง รวมถึง MP4 H.264 1280×720 ยาว 17.12 วินาที ยังไม่ได้ทดสอบกับ Vast.ai และ GPU จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/supporttriage-ai-20261219-214436/out/F4.md",
+   "ended": "2026-12-19T21:49:28+07:00",
+   "duration_s": 287.9,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.3s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-19T21:44:36+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "Dec 20, 2:40am (Asia/Bangkok)",
+    "week_pct": 9,
+    "week_resets": "Dec 25, 12pm (Asia/Bangkok)"
+   }
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-19T21:44:39+07:00",
+    "source": "/usage",
+    "session_pct": 5,
+    "session_resets": "Dec 20, 2:40am (Asia/Bangkok)",
+    "week_pct": 1,
+    "week_resets": "Dec 26, 8pm (Asia/Bangkok)"
+   }
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 6.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-19T08:00:39+07:00",
+    "primary": {
+     "used_percent": 1.0,
+     "window_minutes": 300,
+     "resets": "2026-12-19 13:00"
+    },
+    "secondary": {
+     "used_percent": 16.0,
+     "window_minutes": 10080,
+     "resets": "2026-12-25 17:00"
+    },
+    "session_pct": 1,
+    "week_pct": 16,
+    "plan": "plus"
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "yolo2",
+  "cyolo1"
+ ]
+}
