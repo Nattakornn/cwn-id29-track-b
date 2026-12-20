@@ -2,6 +2,7 @@
 
 ผู้ตรวจ = บัญชี **cyolo1** · CLI **codex** (OpenAI)  
 ผู้เขียน Test Plan = บัญชี **yolo1** · CLI **claude** (Anthropic) · ต่างค่ายกับผู้ตรวจ  
+ยืนยันใน [agent-team/runs/supporttriage-d-20261220-003206/ledger.jsonl](../agent-team/runs/supporttriage-d-20261220-003206/ledger.jsonl) บรรทัด 2 (D02 · yolo1 · claude · เริ่ม 00:57:07) และบรรทัด 7 (D03 · cyolo1 · codex · เริ่ม 01:04:19) ซึ่งเป็น ledger ของ run ระยะ D (ไฟล์ `agent-team/ledger.jsonl` ระดับบนเป็นของ run ระยะ B)  
 ตรวจ [TEST-PLAN.md](TEST-PLAN.md) ฉบับ D02 สำหรับโหมดจำลอง · 20 ธันวาคม 2026 · เลขผู้สอบ 29
 
 **ข้อสรุปสำหรับ D04** แผนครบตามเกณฑ์เอกสาร D2a–D2d แต่มีข้อรุนแรงสูง 5 ข้อที่ต้องแก้ก่อนแปลงเป็นสคริปต์ โปรดเติมผลการแก้ในตารางหลังแก้แผน ผลนี้มาจากการตรวจเอกสาร ยังไม่ได้รัน Playwright

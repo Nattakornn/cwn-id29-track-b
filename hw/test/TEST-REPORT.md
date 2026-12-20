@@ -163,3 +163,10 @@
 | BUG-HUNT (D08 · `BUG_MODE=1` ล้ม ≥ 3 กติกา) | ไม่อยู่ในรอบนี้ | จับได้ 3/3 (R1 · R3 · G3) ✔ ([BUG-HUNT.md](BUG-HUNT.md)) |
 
 **สรุปหลังรันซ้ำ:** ผ่านเกณฑ์ออกครบ 10/10 ข้อ (E1–E10) จึงปิดระยะ D ได้
+
+### 7.1 รันซ้ำรอบ 2 หลังเปลี่ยนวิธีอ่าน commit ของ build-stamp
+
+วันที่ 20 ธันวาคม 2026 `app/web/lib/git-commit.ts` เปลี่ยนให้ build-stamp อ่าน commit จากโฟลเดอร์ `.git` ของ repository ที่ `docker-compose.yml` mount แบบอ่านอย่างเดียว เมื่อไม่ได้ตั้ง `GIT_COMMIT` จึงเปิดด้วย 3 คำสั่งตาม README แล้วได้ commit จริงแทน `nogit`
+
+- ตรวจด้วย clone ใหม่ของ repository: `cp .env.example .env && docker compose up -d --build` แล้ว `/api/health` ตอบใน 30 วินาที · `build-stamp` แสดง `data-commit` ตรงกับ `git rev-parse --short HEAD` · `tsc --noEmit` ผ่าน
+- **Regression ทั้งชุด:** [ผ่าน 67/67](evidence/retest/regression2.log) · ไม่ผ่าน 0 · flaky 0 · 734.7 วินาที เริ่ม 07:49:33 UTC ([results-regression2.json](evidence/retest/results-regression2.json))

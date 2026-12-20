@@ -60,6 +60,8 @@
 | ความจุจริงของ c3 | ⚠️ ยังไม่รู้ค่าสูงสุด | ผ่านถึง N = 512 ซึ่งเป็นขั้นสุดท้ายของโปรโตคอล speed p5 ยังเหลือ 24.1 > 15 จึงคาดว่ารับได้มากกว่านี้ |
 | error 126 รายการช่วง [30, 40) ของ Failover | ตามที่โจทย์คาด | สตรีมที่ส่ง header แล้ว NGINX ลองซ้ำไม่ได้ · ฝั่งเว็บลองซ้ำตาม G5 · ถ้าต้องการลดควรหยุด replica แบบ drain ก่อนปิด |
 | การแก้ระหว่างระยะ C | บันทึกแล้ว | เว็บเพิ่มการสร้างบัญชีจาก `SEED_PASSWORD` ในโหมด GPU (commit `65eb502`) และ NGINX ตั้ง `worker_rlimit_nofile 65535` เพราะ fd 1,024 ไม่พอที่ N = 512 · ทั้งสองข้อแก้ก่อนวัดผลที่รายงาน |
+| คอขวดของ Serving | บันทึกแล้ว | ขั้นที่ไม่ผ่าน SLO ทุกขั้นไม่ผ่านเพราะ **TTFT p95** ไม่ใช่ speed p5: c1 ที่ N = 4 ได้ TTFT p95 3,009 ms (speed p5 91.0) และ c2 ที่ N = 512 ได้ 4,759 ms (speed p5 17.8 ยังผ่าน 15) · ประโยคใน SERVING.md ที่ว่าข้อจำกัดหลักคือ speed p5 หมายถึงแนวโน้มเมื่อ batch ใหญ่ขึ้น ไม่ใช่สาเหตุที่ขั้นเหล่านั้นไม่ผ่าน (SERVING.md อยู่ใน `results/` จึงแก้ไม่ได้) |
+| `nginx_access.log` มี `$upstream_addr` = `vllm_pool` 686 บรรทัด | อธิบายไว้ | ทุกบรรทัดเป็น HTTP 502 ช่วง 17:14:55–17:15:41Z หลังจบหน้าต่าง Failover 90 วินาที (17:13:23–17:14:53Z) ตอนที่ `start_c3.sh c3` เริ่ม vLLM ใหม่ทั้ง 2 replica พร้อมกัน NGINX ไม่มี upstream ที่ใช้ได้จึงเขียนชื่อกลุ่ม `vllm_pool` แทนที่อยู่ คำขอเหล่านี้ไม่ได้มาจาก loadgen (ไม่อยู่ใน `loadgen_raw.jsonl` หรือไฟล์ predictions) น่าจะเป็นคำขอของเว็บโหมด GPU ที่ยังต่ออยู่หลังอัด GIF · ไม่มี host ภายนอก |
 | เรื่องที่ยังไม่ได้ทดสอบใน E2E | ระบุใน TEST-REPORT หัวข้อ 5 | ควรเพิ่ม unit test ส่วนที่ควบคุมเวลาได้ |
 
 ## 5. ข้อสรุปตามเกณฑ์ออก
@@ -84,7 +86,15 @@
 
 **ข้อสรุป: ส่งมอบได้** ทุกเกณฑ์ผ่าน ข้อจำกัดในหัวข้อ 4 ไม่ทำให้เกณฑ์ใดไม่ผ่าน
 
-## 6. หลักฐานและการส่ง
+## 6. การแก้หลังส่งครั้งแรก (20 ธ.ค. 2026)
+
+| เรื่อง | สิ่งที่ทำ | เหตุผล |
+|---|---|---|
+| `results/serving/vllm_8001.log` · `vllm_8002.log` | เอาออกจาก repository | สำเนาที่คัดลอกกลับตรงกับ heartbeat ช่วง `failover` (17:16:10Z และ 17:16:15Z) แต่ vLLM เขียนบรรทัดปิดต่อท้ายในช่วง `teardown` heartbeat บรรทัดสุดท้ายจึงเป็นฉบับที่ยาวกว่าซึ่งไม่ได้คัดลอกกลับ ไฟล์เหล่านี้ไม่อยู่ในรายการไฟล์ที่โจทย์กำหนด |
+| build-stamp | `app/web/lib/git-commit.ts` อ่าน commit จากโฟลเดอร์ `.git` ที่ `docker-compose.yml` mount แบบอ่านอย่างเดียว | เปิดด้วย 3 คำสั่งตาม README แล้วได้ commit จริงแทน `nogit` · regression รอบ 2 ผ่าน (TEST-REPORT หัวข้อ 7) |
+| `plan/REPORT.md` · `test/PLAN-REVIEW.md` · `docs/TEST-DATA.md` | เพิ่มหัวข้อบล็อกที่คลาดจากแผนมากที่สุด · ย่อบรรทัด `worker_switch` ที่ซ้ำ 1,964 บรรทัด · ลิงก์ ledger ของ run ระยะ D · แก้การอ้างสคริปต์ fixture ที่ไม่ได้ใช้ | ให้ครบตามเกณฑ์ B3a และ D3 และตรงกับไฟล์จริง |
+
+## 7. หลักฐานและการส่ง
 
 - adapter: Release `hw-final` ของ repository นี้ (`adapter.tar.gz`) · sha256 ตรงกับ [model-card.json](results/train/model-card.json)
 - branch `evidence-live`: `heartbeat.jsonl` · timelapse · `vast_instance_start.json` · `vast_instance_end.json` · `instances_empty.txt` · `vast_billing.csv` · `vast_backcheck.mp4`

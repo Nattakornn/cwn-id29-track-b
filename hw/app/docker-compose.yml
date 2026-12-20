@@ -70,6 +70,9 @@ services:
       STUDENT_TAG: ${STUDENT_TAG:-hw-29b-axq9g1}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
+    volumes:
+      # build-stamp อ่าน commit จาก .git ของ repository (อ่านอย่างเดียว)
+      - ../../.git:/repo-git:ro
 
 volumes:
   pgdata:
